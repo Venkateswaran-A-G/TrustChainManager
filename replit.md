@@ -81,45 +81,13 @@ python manage.py test tests      # run all 11 tests
 - `POST /api/transactions/{id}/approve/` — approve (Admin)
 - `GET /api/stats/` — chain statistics (Auditor)
 - `GET /api/public/transactions/` — public approved transactions
-- `GET /api/disburse/` — all transactions with risk data (for 3D viz, Authenticated)
+- `GET /api/disburse/` — all transactions with risk data (Authenticated)
 - `GET /api/transactions/{id}/explain/` — SHAP-style AI risk explanation (Authenticated)
 - `POST /api/blockchain/anchor/trigger/` — manual Polygon anchor (Admin)
 - `GET /api/blockchain/anchor/status/` — anchor status
 
-### Workflows
+### Workflow
 
 - **TrustChain API** — `cd trustchain && python manage.py runserver 0.0.0.0:8000`
-- **TrustChain Web UI** — `cd web_ui && npm run dev` (port 3000, Three.js 3D frontend)
-
-## Three.js 3D Frontend (`web_ui/`)
-
-Vite + Three.js SPA served at port 3000. Proxies `/api/` to Django at localhost:8000.
-
-### Structure
-
-```
-web_ui/
-├── index.html
-├── package.json
-├── vite.config.js        # proxy /api/ → localhost:8000
-└── src/
-    ├── main.js           # app init, raycasting, auth gate
-    ├── scene.js          # Three.js scene, camera, OrbitControls
-    ├── chain.js          # helix chain of glowing cubes, risk color mapping
-    ├── api.js            # JWT login + fetchDisburse + fetchExplain
-    ├── ui.js             # detail panel, SHAP visualization, stats bar
-    └── styles.css        # glassmorphism + cyberpunk theme
-```
-
-### Features
-
-- **Login overlay**: glassmorphism panel, JWT authentication via Django
-- **3D chain**: each transaction = a glowing cube arranged in a 3D helix
-- **Risk color**: green (safe) → yellow (medium) → red (high risk) based on `risk_score`
-- **Anomaly pulse**: anomaly_flag=True cubes pulse in pink
-- **OrbitControls**: drag to orbit, scroll to zoom, auto-rotate
-- **Click to inspect**: cube click → detail panel + AI explanation from `/api/transactions/{id}/explain/`
-- **SHAP factors**: 5 risk factors shown as bar chart with direction (risk/safe)
-- **Search**: filter cubes by block height, hash prefix, scheme, status
 
 See `pnpm-workspace` skill for Node.js workspace structure, TypeScript setup, and package details.
