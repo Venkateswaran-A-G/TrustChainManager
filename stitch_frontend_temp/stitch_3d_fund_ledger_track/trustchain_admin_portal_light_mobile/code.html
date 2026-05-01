@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Disbursement Control - TrustChain Admin Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Work+Sans:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#837375",
+                    "on-secondary-fixed": "#002022",
+                    "on-surface-variant": "#514345",
+                    "surface-variant": "#e2e2e2",
+                    "surface-dim": "#dadada",
+                    "on-primary-fixed": "#360c19",
+                    "on-primary-container": "#7b4551",
+                    "on-tertiary-container": "#555555",
+                    "inverse-on-surface": "#f0f1f1",
+                    "primary": "#864e5a",
+                    "secondary-fixed": "#7df4ff",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#e2e2e2",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "primary-container": "#ffb7c5",
+                    "background": "#f9f9f9",
+                    "outline-variant": "#d6c2c4",
+                    "secondary": "#006970",
+                    "on-primary": "#ffffff",
+                    "primary-fixed": "#ffd9df",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#1b1b1b",
+                    "surface-container-high": "#e8e8e8",
+                    "surface-bright": "#f9f9f9",
+                    "secondary-container": "#00eefc",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#5e5e5e",
+                    "surface-tint": "#864e5a",
+                    "inverse-primary": "#fbb3c1",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#00dbe9",
+                    "on-tertiary-fixed-variant": "#474747",
+                    "inverse-surface": "#2f3131",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed-dim": "#c6c6c6",
+                    "on-primary-fixed-variant": "#6b3743",
+                    "on-secondary-fixed-variant": "#004f54",
+                    "surface-container": "#eeeeee",
+                    "surface-container-low": "#f3f3f4",
+                    "on-surface": "#1a1c1c",
+                    "surface-container-highest": "#e2e2e2",
+                    "on-background": "#1a1c1c",
+                    "surface": "#f9f9f9",
+                    "primary-fixed-dim": "#fbb3c1",
+                    "tertiary-container": "#cacaca",
+                    "on-secondary-container": "#00686f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding": "40px",
+                    "gutter": "24px",
+                    "unit": "8px",
+                    "section-margin": "80px",
+                    "element-gap": "16px"
+            },
+            "fontFamily": {
+                    "label-caps": [
+                            "Work Sans"
+                    ],
+                    "headline-md": [
+                            "Manrope"
+                    ],
+                    "headline-lg": [
+                            "Manrope"
+                    ],
+                    "body-md": [
+                            "Manrope"
+                    ],
+                    "body-lg": [
+                            "Manrope"
+                    ],
+                    "display-lg": [
+                            "Manrope"
+                    ],
+                    "data-display": [
+                            "Work Sans"
+                    ]
+            },
+            "fontSize": {
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "letterSpacing": "0.1em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.3",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "data-display": [
+                            "20px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "500"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        .clay-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px -10px rgba(134, 78, 90, 0.1),
+                        inset 4px 4px 10px rgba(255, 255, 255, 0.8),
+                        inset -4px -4px 10px rgba(134, 78, 90, 0.05);
+        }
+        
+        .clay-button {
+            box-shadow: 0 8px 20px -8px rgba(255, 183, 197, 0.5),
+                        inset 2px 2px 6px rgba(255, 255, 255, 0.9),
+                        inset -2px -2px 6px rgba(134, 78, 90, 0.15);
+            transition: all 0.2s ease;
+        }
+        
+        .clay-button:active {
+            box-shadow: 0 4px 10px -4px rgba(255, 183, 197, 0.5),
+                        inset 4px 4px 8px rgba(134, 78, 90, 0.15),
+                        inset -2px -2px 4px rgba(255, 255, 255, 0.9);
+            transform: scale(0.98);
+        }
+
+        .clay-input {
+            background: #f9f9f9;
+            box-shadow: inset 4px 4px 8px rgba(134, 78, 90, 0.08),
+                        inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+            border: none;
+        }
+
+        .clay-input:focus {
+            box-shadow: inset 4px 4px 8px rgba(134, 78, 90, 0.08),
+                        inset -4px -4px 8px rgba(255, 255, 255, 0.9),
+                        0 0 0 2px rgba(0, 238, 252, 0.3);
+            outline: none;
+        }
+
+        .clay-toggle {
+            box-shadow: inset 3px 3px 6px rgba(134, 78, 90, 0.1),
+                        inset -3px -3px 6px rgba(255, 255, 255, 0.9);
+        }
+
+        .clay-toggle-handle {
+            box-shadow: 2px 2px 5px rgba(134, 78, 90, 0.15),
+                        inset 2px 2px 4px rgba(255, 255, 255, 0.9);
+        }
+        
+        .bottom-nav-glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            box-shadow: 0 -10px 25px -5px rgba(0,0,0,0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col pt-20 pb-32">
+<!-- TopAppBar Shared Component -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-white/60 dark:bg-slate-900/60 backdrop-blur-2xl border-b border-white/40 dark:border-slate-800/40 shadow-sm transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-rose-300 dark:text-rose-200 text-2xl">account_balance</span>
+<span class="font-manrope font-extrabold text-slate-800 dark:text-slate-100 text-xl tracking-tight">TrustChain</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high overflow-hidden border-2 border-white shadow-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-outline">person</span>
+</div>
+</header>
+<main class="flex-grow px-gutter space-y-element-gap md:hidden">
+<div class="pt-4 pb-2">
+<h1 class="font-headline-lg text-headline-lg text-primary">Disbursement Control</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Administer and route network funds.</p>
+</div>
+<!-- Network Topology Card (Bento/Glassmorphism) -->
+<div class="clay-card rounded-xl p-5 mb-8 relative overflow-hidden">
+<!-- Decorative gradient orb -->
+<div class="absolute -top-10 -right-10 w-32 h-32 bg-secondary-container opacity-20 rounded-full blur-2xl"></div>
+<h2 class="font-label-caps text-label-caps text-on-surface-variant mb-4 flex items-center gap-2 uppercase">
+<span class="material-symbols-outlined text-sm text-secondary">lan</span>
+                Network Topology Status
+            </h2>
+<div class="h-40 w-full rounded-lg bg-gradient-to-br from-surface-container-lowest to-surface-container flex items-center justify-center relative shadow-inner overflow-hidden border border-white">
+<img alt="Abstract data visualization" class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-30" data-alt="A highly detailed, 3D visualization of a financial network topology floating in a pristine, bright studio environment. Glowing nodes connect via delicate, bright white lines over a soft peach and off-white background. The aesthetic is clean, modern glassmorphism with soft refractive highlights and volumetric depth. The overall mood is high-tech, calm, and premium, avoiding dark hacker cliches in favor of a bright, sophisticated light-mode financial system." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwQOlwOjO9jKmCj06cAcM16DoBBPYTM3bf1dUaHhmn6hUNpujxnkm_4ZqWvYfsofk2tmrQuQxBo_Uohdqaom_ZHhc0EqzNY-jXEaqxpZ-a9kBUueNEI-C0_xXZMDKaYX7YYOd3_wfN4lxuaYnAbFp_nuPOpIvkFarznUHisrzSK1UCmqJxRMe_lHekSw2880YBIcNcXh8C-E8eORRnpFHvhyEKJ3JxGnBoBezAV8T-qi1S5jPtlDE4Pf3GoH82CgGnKiwosGjjuxg"/>
+<!-- Abstract Nodes (CSS only) -->
+<div class="absolute w-full h-full flex items-center justify-center">
+<div class="w-3 h-3 bg-secondary rounded-full shadow-[0_0_15px_rgba(0,105,112,0.6)] z-10"></div>
+<div class="w-2 h-2 bg-primary-container rounded-full absolute top-8 left-10 shadow-[0_0_10px_rgba(255,183,197,0.8)]"></div>
+<div class="w-2 h-2 bg-primary rounded-full absolute bottom-10 right-16 shadow-[0_0_10px_rgba(134,78,90,0.5)]"></div>
+<div class="w-1.5 h-1.5 bg-outline rounded-full absolute top-12 right-20"></div>
+<!-- Connecting lines -->
+<svg class="absolute inset-0 w-full h-full z-0 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<line stroke="rgba(0, 105, 112, 0.3)" stroke-width="1.5" x1="50%" x2="25%" y1="50%" y2="20%"></line>
+<line stroke="rgba(134, 78, 90, 0.2)" stroke-width="1.5" x1="50%" x2="75%" y1="50%" y2="80%"></line>
+<line stroke="rgba(131, 115, 117, 0.2)" stroke-width="1" x1="50%" x2="80%" y1="50%" y2="30%"></line>
+</svg>
+</div>
+<div class="absolute bottom-3 left-3 bg-white/80 backdrop-blur-md px-2 py-1 rounded text-[10px] font-label-caps text-secondary font-semibold border border-white/50">
+                    Routing Optimal
+                </div>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-4">
+<div class="bg-surface-container-lowest/50 rounded-lg p-3 border border-white/40">
+<div class="font-label-caps text-[10px] text-on-surface-variant uppercase">Current Load</div>
+<div class="font-data-display text-data-display text-on-surface mt-1">24.5<span class="text-xs text-outline ml-1">TPS</span></div>
+</div>
+<div class="bg-surface-container-lowest/50 rounded-lg p-3 border border-white/40">
+<div class="font-label-caps text-[10px] text-on-surface-variant uppercase">Network Gas</div>
+<div class="font-data-display text-data-display text-on-surface mt-1">12<span class="text-xs text-outline ml-1">Gwei</span></div>
+</div>
+</div>
+</div>
+<!-- New Transaction Form -->
+<div class="space-y-6">
+<h3 class="font-headline-md text-headline-md text-primary mb-2">New Transaction</h3>
+<!-- Input Field: Destination Address -->
+<div class="flex flex-col gap-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase ml-1">Destination Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">account_balance_wallet</span>
+<input class="clay-input w-full rounded-lg py-3 pl-10 pr-4 font-body-md text-on-surface placeholder:text-outline-variant transition-shadow" placeholder="0x..." type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<!-- Input Field: Amount -->
+<div class="flex flex-col gap-2 col-span-2">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase ml-1">Amount</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">payments</span>
+<input class="clay-input w-full rounded-lg py-3 pl-10 pr-4 font-body-md text-on-surface placeholder:text-outline-variant transition-shadow" placeholder="0.00" type="number"/>
+</div>
+</div>
+<!-- Dropdown: Asset -->
+<div class="flex flex-col gap-2 col-span-1">
+<label class="font-label-caps text-label-caps text-on-surface-variant uppercase ml-1">Asset</label>
+<div class="relative h-full">
+<select class="clay-input w-full h-full rounded-lg py-3 px-3 font-body-md text-on-surface appearance-none bg-transparent">
+<option value="eth">ETH</option>
+<option value="usdc">USDC</option>
+<option value="dai">DAI</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Toggles Card -->
+<div class="clay-card rounded-xl p-4 mt-6 space-y-4">
+<!-- Toggle 1: Auto-Split Routing -->
+<div class="flex items-center justify-between">
+<div>
+<div class="font-body-md text-on-surface font-semibold">Auto-Split Routing</div>
+<div class="font-body-md text-[13px] text-on-surface-variant mt-0.5">Optimize for lower fees across nodes</div>
+</div>
+<!-- Custom Clay Toggle -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-12 h-6 clay-toggle bg-surface-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary clay-toggle-handle"></div>
+</label>
+</div>
+<hr class="border-outline-variant/30"/>
+<!-- Toggle 2: Max Gas Limit -->
+<div class="flex items-center justify-between">
+<div>
+<div class="font-body-md text-on-surface font-semibold">Max Gas Limit</div>
+<div class="font-body-md text-[13px] text-on-surface-variant mt-0.5">Enforce strict cap on transaction cost</div>
+</div>
+<!-- Custom Clay Toggle -->
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-12 h-6 clay-toggle bg-surface-variant rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary clay-toggle-handle"></div>
+</label>
+</div>
+</div>
+<!-- Action Button -->
+<div class="pt-6 pb-8">
+<button class="clay-button w-full bg-primary-container text-on-primary-container font-headline-md text-[18px] py-4 rounded-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">send</span>
+                    Execute Disbursement
+                </button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar Shared Component -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-4 bg-white/70 dark:bg-slate-900/70 backdrop-blur-3xl rounded-t-[32px] border-t border-white/50 dark:border-slate-800/50 shadow-[0_-10px_25px_-5px_rgba(0,0,0,0.05)] md:hidden">
+<!-- Home (Inactive) -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-rose-300 dark:hover:text-rose-200 transition-colors w-16" href="#">
+<span class="material-symbols-outlined text-[24px]">home</span>
+<span class="font-manrope text-[11px] font-semibold mt-1">Home</span>
+</a>
+<!-- Ledger (Inactive) -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-rose-300 dark:hover:text-rose-200 transition-colors w-16" href="#">
+<span class="material-symbols-outlined text-[24px]">account_balance_wallet</span>
+<span class="font-manrope text-[11px] font-semibold mt-1">Ledger</span>
+</a>
+<!-- Audit (Inactive) -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-rose-300 dark:hover:text-rose-200 transition-colors w-16" href="#">
+<span class="material-symbols-outlined text-[24px]">fact_check</span>
+<span class="font-manrope text-[11px] font-semibold mt-1">Audit</span>
+</a>
+<!-- Admin (Active) -->
+<a class="flex flex-col items-center justify-center text-rose-400 dark:text-rose-300 bg-white/50 dark:bg-slate-800/50 shadow-[inset_4px_4px_8px_rgba(0,0,0,0.05),inset_-4px_-4px_8px_rgba(255,255,255,0.8)] rounded-2xl p-2 mx-1 scale-90 transition-transform w-16" href="#">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+<span class="font-manrope text-[11px] font-semibold mt-1">Admin</span>
+</a>
+</nav>
+</body></html>

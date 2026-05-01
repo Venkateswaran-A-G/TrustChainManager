@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Auditor Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#fbb3c1",
+                    "surface-container-lowest": "#0b0f10",
+                    "secondary": "#4de082",
+                    "inverse-surface": "#e0e3e5",
+                    "error-container": "#93000a",
+                    "error": "#ffb4ab",
+                    "tertiary-container": "#c2cae4",
+                    "surface-container-highest": "#323537",
+                    "surface-container-high": "#272a2c",
+                    "secondary-container": "#00b55d",
+                    "inverse-primary": "#864e5a",
+                    "on-tertiary-container": "#4d556b",
+                    "on-secondary-fixed-variant": "#005227",
+                    "primary-container": "#ffb7c5",
+                    "inverse-on-surface": "#2d3133",
+                    "on-tertiary-fixed": "#131b2e",
+                    "on-surface": "#e0e3e5",
+                    "surface-variant": "#323537",
+                    "on-primary": "#50212d",
+                    "outline-variant": "#514345",
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "on-secondary-fixed": "#00210c",
+                    "surface-tint": "#fbb3c1",
+                    "on-background": "#e0e3e5",
+                    "secondary-fixed-dim": "#4de082",
+                    "surface-bright": "#363a3b",
+                    "on-error-container": "#ffdad6",
+                    "on-error": "#690005",
+                    "outline": "#9e8c8f",
+                    "surface-container": "#1d2022",
+                    "primary": "#ffdee3",
+                    "on-secondary": "#003919",
+                    "on-secondary-container": "#003e1c",
+                    "surface": "#101415",
+                    "tertiary-fixed": "#dae2fd",
+                    "surface-container-low": "#191c1e",
+                    "primary-fixed": "#ffd9df",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "on-surface-variant": "#d6c2c4",
+                    "on-tertiary": "#283044",
+                    "on-primary-fixed": "#360c19",
+                    "secondary-fixed": "#6dfe9c",
+                    "surface-dim": "#101415",
+                    "background": "#101415",
+                    "tertiary": "#dfe6ff",
+                    "on-primary-fixed-variant": "#6b3743",
+                    "on-primary-container": "#7b4551"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "margin": "32px",
+                    "lg": "48px",
+                    "xs": "4px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "xl": "80px"
+            },
+            "fontFamily": {
+                    "body-sm": [
+                            "Manrope"
+                    ],
+                    "display-lg": [
+                            "Manrope"
+                    ],
+                    "headline-md": [
+                            "Manrope"
+                    ],
+                    "body-base": [
+                            "Manrope"
+                    ],
+                    "label-caps": [
+                            "Manrope"
+                    ]
+            },
+            "fontSize": {
+                    "body-sm": [
+                            "14px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.3",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-base": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "label-caps": [
+                            "12px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ]
+            }
+        },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen selection:bg-primary-container selection:text-on-primary-container font-body-base text-body-base pb-24 pt-20">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-slate-950/60 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-pink-200">security</span>
+<h1 class="font-manrope font-bold uppercase tracking-widest text-xs text-xl font-black text-pink-200 tracking-tighter">TrustChain</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden border border-outline/30 flex items-center justify-center bg-cover bg-center" data-alt="A futuristic, high-tech portrait of a cybersecurity auditor focusing intensely. The lighting is dramatic with neon mint and peach highlights casting geometric patterns against a dark, shadowy slate background. The mood is serious, professional, and heavily influenced by a cyberpunk financial aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCk2_lnLC2FHLbE9ueA9ih3ukM77CGWctT5YtZM6AyW2lBSUEw1lkUhT9Gd5CQM4Z_E8mIayTpcgrsg-2IKp0AlHBEQNx4QLYEmm4vmDDFZ6Mm7nltYX-Z29S3uIJ4_iAxPlO_oKLw8HHhBJ4gC9UFavQX99cCGLsQqEXQD14HXVvR6XYkmbnKfNGEFjKLnlpWEfTre4Je523x3GMm6eeW08OcjzTL47d1Jybo25IMuj0WwFvoi7VFKMy38njYm_2oVuLrrW7RL8HU');">
+</div>
+</header>
+<main class="w-full max-w-lg mx-auto">
+<!-- Hero: Network Deep Scan Progress -->
+<section class="flex flex-col items-center justify-center py-8">
+<div class="relative w-56 h-56 flex items-center justify-center rounded-full bg-surface-container-lowest/50 border border-surface-container-high shadow-[inset_0_0_40px_rgba(77,224,130,0.05)] mb-6">
+<!-- Glowing rings -->
+<div class="absolute inset-2 rounded-full border-2 border-dashed border-secondary/30 animate-[spin_20s_linear_infinite]"></div>
+<div class="absolute inset-0 rounded-full border-[6px] border-surface-container-high shadow-[0_0_20px_rgba(77,224,130,0.2)]"></div>
+<!-- Progress indicator (simulated) -->
+<div class="absolute inset-0 rounded-full border-t-[6px] border-r-[6px] border-secondary shadow-[0_0_30px_rgba(77,224,130,0.8)] transform rotate-45 transition-all duration-1000"></div>
+<div class="relative z-10 flex flex-col items-center">
+<span class="font-display-lg text-display-lg text-secondary drop-shadow-[0_0_10px_rgba(77,224,130,0.8)]">84<span class="text-headline-md">%</span></span>
+<span class="font-label-caps text-label-caps text-secondary-fixed-dim uppercase tracking-widest mt-2 bg-secondary/10 px-3 py-1 rounded-full border border-secondary/20">Deep Scan</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center px-8">Analyzing ledger anomalies and smart contract integrity in real-time.</p>
+</section>
+<!-- Risk Alerts (Stacked Glass Cards) -->
+<section class="px-6 mb-10 flex flex-col gap-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Risk Alerts</h2>
+<!-- Alert Card 1: High Risk -->
+<div class="p-5 rounded-xl bg-surface-container-highest/60 backdrop-blur-[20px] border-t border-l border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_0_0_1px_rgba(255,183,197,0.1)] relative overflow-hidden group">
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-primary-container/20 rounded-full blur-[30px] group-hover:bg-primary-container/30 transition-all duration-500"></div>
+<div class="flex items-start gap-4 relative z-10">
+<div class="w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center border border-primary-container/20 shadow-[inset_0_2px_10px_rgba(255,183,197,0.2)] shrink-0">
+<span class="material-symbols-outlined text-primary-container drop-shadow-[0_0_8px_rgba(255,183,197,0.8)]">warning</span>
+</div>
+<div>
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-body-base text-body-base font-bold text-primary-container drop-shadow-[0_0_2px_rgba(255,183,197,0.4)]">Smart Contract Vulnerability</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Critical severity detected in liquidity pool withdrawal logic. Immediate freeze recommended.</p>
+<div class="mt-3 flex gap-2">
+<button class="font-label-caps text-label-caps bg-primary-container text-on-primary-container px-4 py-2 rounded-lg shadow-[0_0_15px_rgba(255,183,197,0.4)] hover:opacity-90 transition-opacity">Review Code</button>
+<button class="font-label-caps text-label-caps bg-surface text-on-surface px-4 py-2 rounded-lg border border-surface-container-high hover:bg-surface-container-low transition-colors">Dismiss</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Alert Card 2: Medium Risk -->
+<div class="p-5 rounded-xl bg-surface-container-highest/60 backdrop-blur-[20px] border-t border-l border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] relative overflow-hidden group">
+<div class="absolute -top-12 -right-12 w-32 h-32 bg-secondary/10 rounded-full blur-[30px] group-hover:bg-secondary/20 transition-all duration-500"></div>
+<div class="flex items-start gap-4 relative z-10">
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center border border-secondary/20 shadow-[inset_0_2px_10px_rgba(77,224,130,0.1)] shrink-0">
+<span class="material-symbols-outlined text-secondary drop-shadow-[0_0_8px_rgba(77,224,130,0.6)]">policy</span>
+</div>
+<div>
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-body-base text-body-base font-bold text-secondary drop-shadow-[0_0_2px_rgba(77,224,130,0.3)]">KYC Compliance Breach</h3>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Anomalous transaction volume flag on institutional tier account #X-492.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Active Investigations -->
+<section class="px-6 mb-8">
+<div class="flex justify-between items-center mb-4">
+<h2 class="font-headline-md text-headline-md text-on-surface">Active Investigations</h2>
+<span class="font-label-caps text-label-caps text-outline hover:text-secondary transition-colors cursor-pointer">View All</span>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface/40 border border-surface-container hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center group-hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-outline-variant">travel_explore</span>
+</div>
+<div>
+<div class="font-body-base text-body-base text-on-surface font-semibold">Node Desync Protocol</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">ID: #9942 • Started 2h ago</div>
+</div>
+</div>
+<span class="font-label-caps text-label-caps text-secondary-fixed-dim bg-secondary/10 border border-secondary/20 px-2 py-1 rounded">Active</span>
+</div>
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface/40 border border-surface-container hover:bg-surface-container-low transition-colors group cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center group-hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-outline-variant">gavel</span>
+</div>
+<div>
+<div class="font-body-base text-body-base text-on-surface font-semibold">Asset Freeze Dispute</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">ID: #8810 • Started 1d ago</div>
+</div>
+</div>
+<span class="font-label-caps text-label-caps text-outline-variant bg-surface-container px-2 py-1 rounded">Pending</span>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-slate-950/80 backdrop-blur-2xl shadow-[0_-10px_50px_rgba(0,0,0,0.8)] rounded-t-3xl md:hidden">
+<div class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:text-pink-100 transition-colors active:scale-90 duration-150 ease-out cursor-pointer">
+<span class="material-symbols-outlined mb-1">home</span>
+<span class="font-manrope font-medium text-[10px] tracking-tight">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:text-pink-100 transition-colors active:scale-90 duration-150 ease-out cursor-pointer">
+<span class="material-symbols-outlined mb-1">account_tree</span>
+<span class="font-manrope font-medium text-[10px] tracking-tight">Ledger</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-pink-200/10 text-pink-200 rounded-2xl px-4 py-1.5 shadow-[0_0_20px_rgba(255,183,197,0.3)] border border-pink-200/20 active:scale-90 duration-150 ease-out cursor-pointer">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="text-pink-200 font-bold font-manrope font-medium text-[10px] tracking-tight">Audit</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:text-pink-100 transition-colors active:scale-90 duration-150 ease-out cursor-pointer">
+<span class="material-symbols-outlined mb-1">admin_panel_settings</span>
+<span class="font-manrope font-medium text-[10px] tracking-tight">Admin</span>
+</div>
+</nav>
+</body></html>

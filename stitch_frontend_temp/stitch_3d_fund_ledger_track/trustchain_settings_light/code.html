@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TrustChain - Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Work+Sans:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed": "#e2e2e2",
+                      "on-primary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "on-error": "#ffffff",
+                      "surface-dim": "#dadada",
+                      "surface-tint": "#864e5a",
+                      "surface-container-low": "#f3f3f4",
+                      "secondary": "#006970",
+                      "secondary-container": "#00eefc",
+                      "inverse-primary": "#fbb3c1",
+                      "primary": "#864e5a",
+                      "outline-variant": "#d6c2c4",
+                      "on-error-container": "#93000a",
+                      "error": "#ba1a1a",
+                      "secondary-fixed": "#7df4ff",
+                      "on-primary-container": "#7b4551",
+                      "tertiary-fixed-dim": "#c6c6c6",
+                      "tertiary-container": "#cacaca",
+                      "tertiary": "#5e5e5e",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-high": "#e8e8e8",
+                      "on-surface-variant": "#514345",
+                      "secondary-fixed-dim": "#00dbe9",
+                      "on-primary-fixed-variant": "#6b3743",
+                      "surface-container": "#eeeeee",
+                      "on-tertiary-fixed": "#1b1b1b",
+                      "on-secondary-container": "#00686f",
+                      "on-primary-fixed": "#360c19",
+                      "surface-container-highest": "#e2e2e2",
+                      "primary-container": "#ffb7c5",
+                      "on-surface": "#1a1c1c",
+                      "surface": "#f9f9f9",
+                      "background": "#f9f9f9",
+                      "on-tertiary-fixed-variant": "#474747",
+                      "on-background": "#1a1c1c",
+                      "surface-bright": "#f9f9f9",
+                      "outline": "#837375",
+                      "on-tertiary": "#ffffff",
+                      "surface-variant": "#e2e2e2",
+                      "on-secondary": "#ffffff",
+                      "inverse-surface": "#2f3131",
+                      "primary-fixed-dim": "#fbb3c1",
+                      "on-secondary-fixed": "#002022",
+                      "on-secondary-fixed-variant": "#004f54",
+                      "primary-fixed": "#ffd9df",
+                      "on-tertiary-container": "#555555",
+                      "inverse-on-surface": "#f0f1f1"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "section-margin": "80px",
+                      "element-gap": "16px",
+                      "container-padding": "40px",
+                      "gutter": "24px",
+                      "unit": "8px"
+              },
+              "fontFamily": {
+                      "headline-md": [
+                              "Manrope"
+                      ],
+                      "data-display": [
+                              "Work Sans"
+                      ],
+                      "label-caps": [
+                              "Work Sans"
+                      ],
+                      "body-md": [
+                              "Manrope"
+                      ],
+                      "display-lg": [
+                              "Manrope"
+                      ],
+                      "headline-lg": [
+                              "Manrope"
+                      ],
+                      "body-lg": [
+                              "Manrope"
+                      ]
+              },
+              "fontSize": {
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "data-display": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px 0 rgba(134, 78, 90, 0.05);
+        }
+        .clay-card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 
+                8px 8px 16px rgba(134, 78, 90, 0.05),
+                -8px -8px 16px rgba(255, 255, 255, 0.8),
+                inset 2px 2px 4px rgba(255, 255, 255, 0.5),
+                inset -2px -2px 4px rgba(134, 78, 90, 0.02);
+            transition: all 0.3s ease;
+        }
+        .clay-input {
+            background: #f9f9f9;
+            box-shadow: 
+                inset 4px 4px 8px rgba(134, 78, 90, 0.05),
+                inset -4px -4px 8px rgba(255, 255, 255, 0.8);
+            border: none;
+        }
+        .clay-input:focus {
+            outline: none;
+            box-shadow: 
+                inset 4px 4px 8px rgba(134, 78, 90, 0.05),
+                inset -4px -4px 8px rgba(255, 255, 255, 0.8),
+                0 0 0 2px #00eefc;
+        }
+        .clay-toggle {
+            background: #e2e2e2;
+            box-shadow: 
+                inset 2px 2px 4px rgba(134, 78, 90, 0.1),
+                inset -2px -2px 4px rgba(255, 255, 255, 0.8);
+        }
+        .clay-toggle-knob {
+            background: #ffffff;
+            box-shadow: 
+                2px 2px 4px rgba(134, 78, 90, 0.1),
+                -2px -2px 4px rgba(255, 255, 255, 0.8);
+        }
+        .clay-toggle.active {
+            background: #ffb7c5;
+            box-shadow: 
+                inset 2px 2px 4px rgba(134, 78, 90, 0.2),
+                inset -2px -2px 4px rgba(255, 255, 255, 0.4);
+        }
+        .clay-btn-primary {
+            background: #ffb7c5;
+            box-shadow: 
+                4px 4px 8px rgba(134, 78, 90, 0.15),
+                -4px -4px 8px rgba(255, 255, 255, 0.8),
+                inset 2px 2px 4px rgba(255, 255, 255, 0.4),
+                inset -2px -2px 4px rgba(134, 78, 90, 0.1);
+            color: #360c19;
+        }
+        .clay-btn-primary:hover {
+            box-shadow: 
+                2px 2px 4px rgba(134, 78, 90, 0.1),
+                -2px -2px 4px rgba(255, 255, 255, 0.8),
+                inset 4px 4px 8px rgba(134, 78, 90, 0.1),
+                inset -4px -4px 8px rgba(255, 255, 255, 0.4);
+            transform: translateY(1px);
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(255, 183, 197, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(0, 238, 252, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body class="text-on-background font-body-md antialiased overflow-x-hidden">
+<!-- Top Navigation Container (Web) / Suppressed Nav Bottom on Mobile since Settings is a destination, but side/top are common -->
+<div class="hidden md:flex flex-col h-screen w-72 border-r border-white/20 glass-border-r shadow-[20px_0_40px_rgba(0,0,0,0.02)] fixed left-0 top-0 bg-white/40 backdrop-blur-2xl py-8 gap-2 z-40">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl clay-card flex items-center justify-center overflow-hidden">
+<img alt="Organization Logo" class="w-full h-full object-cover" data-alt="A smooth, minimal 3D geometric shape, specifically a rounded cube, floating in a soft, light peach and mint colored studio setup. The lighting is diffused and bright, creating a clean, modern aesthetic with soft shadows. High end, premium 3D render style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvtgigEhPH7Hinn-OyxlZVLySrhyfEUufvjoDH4PIxx7fjwzXO97GohEOd0lS3n4Nu7_uKsRtz41xgAJx1UR-ZC_kKPG2xFkT0fsTiUfLa7kQCIpRJl8BBOV5QjELFJIwszS-pErSbLNT40O_OciprZxiTbThh6ktBlHXK5H9bQRmduGkntvBUzobmNni1gBAX9amToWndKUyy9ez-VEwepeIgVVFwQiD4lNzPKCuLZF-jdIjNcpdwFLcZqRqsNisz5pRNcpq_e-s"/>
+</div>
+<div>
+<h1 class="text-lg font-black text-slate-800 font-headline-md tracking-tight">TrustChain</h1>
+<p class="text-xs text-slate-500 font-label-caps">Fund Ledger</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 text-slate-500 hover:bg-white/20 mx-4 my-1 py-3 px-4 rounded-xl font-manrope text-sm font-semibold hover:translate-x-1 transition-all group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-[#FFB7C5] transition-colors">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 text-slate-500 hover:bg-white/20 mx-4 my-1 py-3 px-4 rounded-xl font-manrope text-sm font-semibold hover:translate-x-1 transition-all group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-[#FFB7C5] transition-colors">account_balance_wallet</span>
+                Ledger
+            </a>
+<a class="flex items-center gap-3 text-slate-500 hover:bg-white/20 mx-4 my-1 py-3 px-4 rounded-xl font-manrope text-sm font-semibold hover:translate-x-1 transition-all group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-[#FFB7C5] transition-colors">fact_check</span>
+                Audit Logs
+            </a>
+<a class="flex items-center gap-3 bg-[#FFB7C5] text-white shadow-[inset_2px_2px_4px_rgba(255,255,255,0.3),inset_-2px_-2px_4px_rgba(0,0,0,0.1)] rounded-xl mx-4 my-1 py-3 px-4 font-manrope text-sm font-semibold clay-click:active:inner-shadow" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="px-4 mt-auto space-y-1">
+<button class="w-full py-3 px-4 rounded-xl clay-btn-primary font-manrope text-sm font-semibold mb-4 text-center">
+                Export Report
+            </button>
+<a class="flex items-center gap-3 text-slate-500 hover:bg-white/20 py-3 px-4 rounded-xl font-manrope text-sm font-semibold hover:translate-x-1 transition-all group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">help</span>
+                Support
+            </a>
+<a class="flex items-center gap-3 text-slate-500 hover:bg-white/20 py-3 px-4 rounded-xl font-manrope text-sm font-semibold hover:translate-x-1 transition-all group" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors">logout</span>
+                Logout
+            </a>
+</div>
+</div>
+<!-- Top Navbar for Mobile/Small Screens -->
+<div class="md:hidden fixed top-0 w-full z-50 glass-panel border-b border-white/20 backdrop-saturate-150 flex justify-between items-center h-20 px-6">
+<h1 class="text-xl font-bold tracking-tighter text-slate-900 font-headline-md">TrustChain</h1>
+<button class="w-10 h-10 rounded-full clay-card flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">menu</span>
+</button>
+</div>
+<!-- Main Content Canvas -->
+<main class="md:ml-72 pt-24 md:pt-12 px-6 md:px-12 pb-24 max-w-7xl mx-auto">
+<header class="mb-section-margin flex justify-between items-end">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-2">Settings</h2>
+<p class="font-body-md text-body-md text-tertiary">Manage your preferences and security configurations.</p>
+</div>
+<!-- Prominent Theme Toggle -->
+<div class="hidden md:flex items-center gap-4 glass-panel px-6 py-3 rounded-full">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">light_mode</span>
+<div class="relative w-16 h-8 rounded-full clay-toggle cursor-pointer flex items-center p-1 active">
+<div class="w-6 h-6 rounded-full clay-toggle-knob transform translate-x-8 transition-transform duration-300"></div>
+</div>
+<span class="material-symbols-outlined text-tertiary">dark_mode</span>
+</div>
+</header>
+<!-- Bento Grid Layout for Settings -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- User Profile Section -->
+<div class="lg:col-span-8 glass-panel rounded-[2rem] p-8 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container rounded-full mix-blend-multiply filter blur-3xl opacity-30 group-hover:opacity-50 transition-opacity duration-700 -translate-y-1/2 translate-x-1/4"></div>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">person</span>
+                    User Profile
+                </h3>
+<div class="flex flex-col sm:flex-row gap-8 items-start">
+<div class="relative">
+<div class="w-32 h-32 rounded-full clay-card p-2">
+<img alt="User Avatar" class="w-full h-full rounded-full object-cover" data-alt="A portrait photograph of a professional woman with a calm, confident expression, styled with a soft, bright lighting setup typical of high-end corporate headshots, but edited to have a slight, airy pastel tint to match a light mode 3D aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCol21OasI49BmNxSUx3Hb0UTSij5EPGgL2XgtVRpPgezOJUcoz6RVlomLJnuozm27w015hIU682YPWxQmCxnahB9nciBe97kT2iykKAtysTkI6hpwWyOBxVtWOYJHelEqASFgz5zEUHsCgX_n141652hOWpLEL04MOWDrl8IsvIiksQ8Idaxjx6AMaO9UYD2puGxDLIKVHg8lfMipVWyUPVzDPguoHuuM6A1gL1t9XgeZQoZ1cSb1ugq6VrIbxCJCkaLsQhhi43Tw"/>
+</div>
+<button class="absolute bottom-0 right-0 w-10 h-10 rounded-full clay-btn-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+</div>
+<div class="flex-1 w-full space-y-4">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="font-label-caps text-label-caps text-tertiary block mb-2">First Name</label>
+<input class="w-full px-4 py-3 rounded-xl clay-input font-body-md text-body-md text-on-surface" type="text" value="Eleanor"/>
+</div>
+<div>
+<label class="font-label-caps text-label-caps text-tertiary block mb-2">Last Name</label>
+<input class="w-full px-4 py-3 rounded-xl clay-input font-body-md text-body-md text-on-surface" type="text" value="Rigby"/>
+</div>
+</div>
+<div>
+<label class="font-label-caps text-label-caps text-tertiary block mb-2">Email Address</label>
+<input class="w-full px-4 py-3 rounded-xl clay-input font-body-md text-body-md text-on-surface" type="email" value="eleanor.rigby@trustchain.io"/>
+</div>
+<div>
+<label class="font-label-caps text-label-caps text-tertiary block mb-2">Role</label>
+<div class="px-4 py-3 rounded-xl glass-panel font-body-md text-body-md text-tertiary flex items-center justify-between opacity-70">
+<span>Senior Ledger Auditor</span>
+<span class="material-symbols-outlined text-sm">lock</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Appearance Section -->
+<div class="lg:col-span-4 clay-card p-8 flex flex-col">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-container" style="font-variation-settings: 'FILL' 1;">palette</span>
+                    Appearance
+                </h3>
+<p class="font-body-md text-body-md text-tertiary mb-6">Customize your workspace environment.</p>
+<div class="space-y-4 flex-1">
+<label class="flex items-center justify-between p-4 rounded-xl border-2 border-primary-container bg-surface cursor-pointer transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">light_mode</span>
+<span class="font-body-md text-body-md font-medium text-on-surface">Light</span>
+</div>
+<input checked="" class="text-primary focus:ring-primary h-5 w-5 border-outline-variant" name="theme" type="radio"/>
+</label>
+<label class="flex items-center justify-between p-4 rounded-xl border-2 border-transparent glass-panel hover:bg-white/80 cursor-pointer transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">dark_mode</span>
+<span class="font-body-md text-body-md font-medium text-tertiary">Dark</span>
+</div>
+<input class="text-primary focus:ring-primary h-5 w-5 border-outline-variant bg-transparent" name="theme" type="radio"/>
+</label>
+<label class="flex items-center justify-between p-4 rounded-xl border-2 border-transparent glass-panel hover:bg-white/80 cursor-pointer transition-colors">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">desktop_windows</span>
+<span class="font-body-md text-body-md font-medium text-tertiary">System Default</span>
+</div>
+<input class="text-primary focus:ring-primary h-5 w-5 border-outline-variant bg-transparent" name="theme" type="radio"/>
+</label>
+</div>
+</div>
+<!-- Notifications Section -->
+<div class="lg:col-span-6 glass-panel rounded-[2rem] p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">notifications</span>
+                    Notifications
+                </h3>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-medium">Critical Alerts</h4>
+<p class="font-body-md text-body-md text-tertiary text-sm mt-1">Audit failures and security events.</p>
+</div>
+<div class="relative w-12 h-6 rounded-full clay-toggle active cursor-pointer p-1">
+<div class="w-4 h-4 rounded-full clay-toggle-knob transform translate-x-6"></div>
+</div>
+</div>
+<div class="h-px w-full bg-outline-variant/30"></div>
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-medium">Email Digest</h4>
+<p class="font-body-md text-body-md text-tertiary text-sm mt-1">Daily summary of ledger activity.</p>
+</div>
+<div class="relative w-12 h-6 rounded-full clay-toggle cursor-pointer p-1">
+<div class="w-4 h-4 rounded-full clay-toggle-knob"></div>
+</div>
+</div>
+<div class="h-px w-full bg-outline-variant/30"></div>
+<div class="flex items-center justify-between">
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-medium">Push Notifications</h4>
+<p class="font-body-md text-body-md text-tertiary text-sm mt-1">Real-time transaction updates.</p>
+</div>
+<div class="relative w-12 h-6 rounded-full clay-toggle active cursor-pointer p-1">
+<div class="w-4 h-4 rounded-full clay-toggle-knob transform translate-x-6"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Security Section -->
+<div class="lg:col-span-6 clay-card p-8">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">shield_lock</span>
+                    Security
+                </h3>
+<div class="space-y-6">
+<div class="p-4 rounded-xl glass-panel border border-secondary/20 bg-secondary/5 flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-secondary-container">verified_user</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-medium">Two-Factor Authentication</h4>
+<p class="font-body-md text-body-md text-tertiary text-sm mt-1 mb-3">Currently enabled via Authenticator App.</p>
+<button class="font-label-caps text-label-caps text-secondary hover:text-secondary-fixed-dim transition-colors uppercase">Manage 2FA</button>
+</div>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-medium mb-3">Password</h4>
+<p class="font-body-md text-body-md text-tertiary text-sm mb-4">Last changed 42 days ago.</p>
+<button class="px-6 py-3 rounded-xl clay-card font-body-md text-body-md font-medium text-primary hover:bg-surface-container-low transition-colors w-full sm:w-auto">
+                            Change Password
+                        </button>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg text-on-surface font-medium mb-3">Active Sessions</h4>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center gap-2 text-tertiary">
+<span class="material-symbols-outlined text-base">desktop_mac</span>
+                                Mac OS • Chrome • Current Session
+                            </div>
+<button class="text-error hover:text-error/80 transition-colors font-medium">Revoke All</button>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-12 flex justify-end mt-4">
+<button class="px-8 py-4 rounded-xl clay-btn-primary font-manrope text-base font-bold tracking-wide">
+                    Save Changes
+                </button>
+</div>
+</div>
+</main>
+</body></html>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TrustChain - Public Ledger</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#1d2022",
+                        "inverse-surface": "#e0e3e5",
+                        "primary-fixed-dim": "#fbb3c1",
+                        "surface-container-lowest": "#0b0f10",
+                        "surface": "#101415",
+                        "surface-tint": "#fbb3c1",
+                        "primary-fixed": "#ffd9df",
+                        "on-background": "#e0e3e5",
+                        "on-surface": "#e0e3e5",
+                        "tertiary": "#dfe6ff",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "outline-variant": "#514345",
+                        "on-primary-fixed": "#360c19",
+                        "surface-container-high": "#272a2c",
+                        "tertiary-fixed": "#dae2fd",
+                        "on-tertiary-container": "#4d556b",
+                        "on-secondary-fixed-variant": "#005227",
+                        "on-tertiary-fixed": "#131b2e",
+                        "surface-container-highest": "#323537",
+                        "on-secondary": "#003919",
+                        "outline": "#9e8c8f",
+                        "on-surface-variant": "#d6c2c4",
+                        "tertiary-container": "#c2cae4",
+                        "on-primary-container": "#7b4551",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "inverse-primary": "#864e5a",
+                        "on-error": "#690005",
+                        "secondary": "#4de082",
+                        "primary": "#ffdee3",
+                        "on-tertiary": "#283044",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-container": "#003e1c",
+                        "on-primary-fixed-variant": "#6b3743",
+                        "primary-container": "#ffb7c5",
+                        "secondary-container": "#00b55d",
+                        "secondary-fixed-dim": "#4de082",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#101415",
+                        "surface-bright": "#363a3b",
+                        "on-primary": "#50212d",
+                        "secondary-fixed": "#6dfe9c",
+                        "surface-container-low": "#191c1e",
+                        "background": "#101415",
+                        "inverse-on-surface": "#2d3133",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed": "#00210c",
+                        "surface-variant": "#323537"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin": "32px",
+                        "sm": "12px",
+                        "xl": "80px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "lg": "48px",
+                        "gutter": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "body-base": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "body-sm": ["Manrope"],
+                        "headline-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-base": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-base antialiased min-h-screen flex selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Shared Component) -->
+<nav class="bg-slate-950/40 backdrop-blur-[20px] text-[#FFB7C5] font-['Manrope'] text-sm font-semibold h-screen w-72 border-r border-white/10 shadow-[10px_0_30px_rgba(0,0,0,0.5)] fixed left-0 top-0 z-40 flex flex-col pt-20 hidden md:flex">
+<div class="px-6 mb-8 flex flex-col items-center">
+<div class="w-16 h-16 rounded-full bg-surface-container-high border border-outline/30 mb-4 overflow-hidden relative">
+<img alt="Security Officer Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWIE0OaUMz14_N3RWp-T820LgCi4FbW7xXN4lT22p792d3BUXnjrjWP83F9V5ssIYT8XCBFpa9sf2mxZFr8-97T4ZQEz2XHUBtX4Q5LDk2F5Z-7lhsTVpJiJpce8Ht-WsYo38c-FAbk4AwswooA79AHR7sXvndoTSUEdGUuy1pVoE5z3R4QsdhTEgC3sGaYEEVzkMac27gnyUy3KENWHseQ2euZ3ghdAFAzlEcNEG0AWrgwvbiCedvmtnq8LFkVWbmosIKk174BcQ"/>
+<div class="absolute inset-0 ring-2 ring-primary-container inset-ring rounded-full pointer-events-none"></div>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface">TrustChain Node</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">v2.4.0-Stable</p>
+</div>
+<div class="flex-1 px-4 space-y-2">
+<!-- Active Tab: Ledger Explorer -->
+<a class="flex items-center gap-3 bg-white/5 text-[#FFB7C5] rounded-lg px-4 py-3 shadow-[inset_0_1px_2px_rgba(255,255,255,0.1)] border border-[#FFB7C5]/20 transform translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+<span class="font-label-caps text-label-caps">Ledger Explorer</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-white/5 hover:text-slate-200 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="monitoring">monitoring</span>
+<span class="font-label-caps text-label-caps">Risk Audit</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-white/5 hover:text-slate-200 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="health_metrics">health_metrics</span>
+<span class="font-label-caps text-label-caps">System Health</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-white/5 hover:text-slate-200 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="shield_person">shield_person</span>
+<span class="font-label-caps text-label-caps">Admin Portal</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-white/5 hover:text-slate-200 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-caps text-label-caps">Settings</span>
+</a>
+</div>
+<div class="p-6">
+<button class="w-full py-3 bg-primary-container text-on-primary-container font-label-caps text-label-caps rounded-lg shadow-[0_0_15px_rgba(255,183,197,0.4)] shadow-inner hover:scale-[1.02] transition-transform duration-200">
+                Deploy Contract
+            </button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-72 flex flex-col min-h-screen relative overflow-hidden">
+<!-- Ambient Background Glow -->
+<div class="absolute top-[-10%] right-[-10%] w-[50vw] h-[50vw] bg-primary-container/10 blur-[120px] rounded-full pointer-events-none"></div>
+<div class="absolute bottom-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-secondary-container/10 blur-[100px] rounded-full pointer-events-none"></div>
+<!-- TopAppBar (Shared Component adapted for mobile/layout) -->
+<header class="bg-slate-950/60 backdrop-blur-[20px] text-[#FFB7C5] font-['Manrope'] antialiased tracking-tight docked full-width top-0 border-b border-white/10 shadow-2xl flex justify-between items-center w-full px-8 py-4 sticky top-0 z-50">
+<div class="flex items-center gap-md">
+<h1 class="text-2xl font-black tracking-tighter text-[#FFB7C5] drop-shadow-[0_0_15px_rgba(255,183,197,0.4)] md:hidden">TrustChain</h1>
+<!-- Search on right per JSON, but leaving space here -->
+</div>
+<div class="flex items-center gap-md">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" data-icon="search">search</span>
+<input class="bg-surface-container-high/50 border border-outline/20 rounded-full pl-10 pr-4 py-2 text-body-sm font-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary/50 focus:border-transparent transition-all w-64 shadow-[inset_0_2px_4px_rgba(0,0,0,0.6)]" placeholder="Search blocks, txns..." type="text"/>
+</div>
+<div class="flex gap-4">
+<button class="text-slate-400 hover:text-[#FFB7C5] transition-colors duration-300">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-slate-400 hover:text-[#FFB7C5] transition-colors duration-300 md:hidden">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+<button class="hidden md:block px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-[#FFB7C5] font-label-caps text-label-caps hover:bg-white/10 transition-colors">
+                    Connect Node
+                </button>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="flex-1 p-8 lg:p-12 z-10 space-y-12">
+<!-- Page Header -->
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface drop-shadow-md">Global Ledger</h1>
+<p class="font-body-base text-body-base text-on-surface-variant mt-2 max-w-2xl">Real-time monitoring of decentralized fund distribution and network consensus across all active validator nodes.</p>
+</div>
+<div class="hidden lg:flex items-center gap-sm bg-surface-container-high/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/5 shadow-lg">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse shadow-[0_0_8px_#4de082]"></div>
+<span class="font-label-caps text-label-caps text-secondary">Network Syncing</span>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Main Chart Card (Spans 8 cols) -->
+<div class="lg:col-span-8 bg-surface-container/60 backdrop-blur-[20px] border-t border-l border-white/10 rounded-xl p-6 shadow-2xl relative overflow-hidden group">
+<div class="flex justify-between items-start mb-8 relative z-10">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Fund Distribution</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Cross-chain liquidity pools (30d)</p>
+</div>
+<div class="bg-surface-container-highest/80 rounded-lg px-3 py-1 border border-outline/20">
+<span class="font-label-caps text-label-caps text-primary-container">+14.2% Vol</span>
+</div>
+</div>
+<!-- CSS 3D Bar Chart Representation -->
+<div class="h-64 flex items-end justify-between gap-4 relative z-10 mt-auto pt-10 border-b border-white/5 pb-4">
+<!-- Bar 1 -->
+<div class="w-full relative group/bar flex flex-col items-center">
+<div class="absolute -top-8 opacity-0 group-hover/bar:opacity-100 transition-opacity font-label-caps text-label-caps text-on-surface bg-surface-container-highest px-2 py-1 rounded">2.4M</div>
+<div class="w-full bg-gradient-to-t from-primary-container/10 to-primary-container/40 rounded-t-md h-32 border-t-2 border-primary-container/80 shadow-[0_0_15px_rgba(255,183,197,0.2)] transition-all duration-500 hover:h-36 hover:to-primary-container/60"></div>
+</div>
+<!-- Bar 2 -->
+<div class="w-full relative group/bar flex flex-col items-center">
+<div class="absolute -top-8 opacity-0 group-hover/bar:opacity-100 transition-opacity font-label-caps text-label-caps text-on-surface bg-surface-container-highest px-2 py-1 rounded">3.1M</div>
+<div class="w-full bg-gradient-to-t from-secondary/10 to-secondary/40 rounded-t-md h-48 border-t-2 border-secondary/80 shadow-[0_0_15px_rgba(77,224,130,0.2)] transition-all duration-500 hover:h-52 hover:to-secondary/60"></div>
+</div>
+<!-- Bar 3 -->
+<div class="w-full relative group/bar flex flex-col items-center">
+<div class="absolute -top-8 opacity-0 group-hover/bar:opacity-100 transition-opacity font-label-caps text-label-caps text-on-surface bg-surface-container-highest px-2 py-1 rounded">1.8M</div>
+<div class="w-full bg-gradient-to-t from-tertiary-fixed/10 to-tertiary-fixed/40 rounded-t-md h-24 border-t-2 border-tertiary-fixed/80 shadow-[0_0_15px_rgba(218,226,253,0.2)] transition-all duration-500 hover:h-28 hover:to-tertiary-fixed/60"></div>
+</div>
+<!-- Bar 4 -->
+<div class="w-full relative group/bar flex flex-col items-center">
+<div class="absolute -top-8 opacity-0 group-hover/bar:opacity-100 transition-opacity font-label-caps text-label-caps text-on-surface bg-surface-container-highest px-2 py-1 rounded">4.5M</div>
+<div class="w-full bg-gradient-to-t from-primary-container/10 to-primary-container/60 rounded-t-md h-60 border-t-2 border-primary-container shadow-[0_0_25px_rgba(255,183,197,0.4)] transition-all duration-500 hover:h-64 hover:to-primary-container/80"></div>
+</div>
+<!-- Bar 5 -->
+<div class="w-full relative group/bar flex flex-col items-center">
+<div class="absolute -top-8 opacity-0 group-hover/bar:opacity-100 transition-opacity font-label-caps text-label-caps text-on-surface bg-surface-container-highest px-2 py-1 rounded">2.9M</div>
+<div class="w-full bg-gradient-to-t from-secondary/10 to-secondary/40 rounded-t-md h-40 border-t-2 border-secondary/80 shadow-[0_0_15px_rgba(77,224,130,0.2)] transition-all duration-500 hover:h-44 hover:to-secondary/60"></div>
+</div>
+</div>
+<!-- Chart Base Grid Lines -->
+<div class="absolute inset-0 z-0 pointer-events-none opacity-20 bg-[linear-gradient(to_right,#e0e3e5_1px,transparent_1px),linear-gradient(to_bottom,#e0e3e5_1px,transparent_1px)] bg-[size:2rem_2rem] [mask-image:linear-gradient(to_bottom,transparent,black)]"></div>
+</div>
+<!-- Metrics Column (Spans 4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Metric Card 1 -->
+<div class="bg-surface-container/60 backdrop-blur-[20px] border-t border-l border-white/10 rounded-xl p-6 shadow-xl flex-1 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-secondary" data-icon="deployed_code">deployed_code</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Total Value Locked</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface">$1.42B</div>
+<div class="mt-2 text-secondary font-body-sm text-body-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                            +5.2% vs last week
+                        </div>
+</div>
+<!-- Metric Card 2 -->
+<div class="bg-surface-container/60 backdrop-blur-[20px] border-t border-l border-white/10 rounded-xl p-6 shadow-xl flex-1 flex flex-col justify-center">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary-container" data-icon="cycle">cycle</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Active Nodes</span>
+</div>
+<div class="font-display-lg text-display-lg text-on-surface">8,492</div>
+<div class="mt-2 text-on-surface-variant font-body-sm text-body-sm flex items-center gap-1">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary"></div>
+                            99.98% uptime
+                        </div>
+</div>
+</div>
+</div> <!-- End Bento Grid -->
+<!-- Transaction List -->
+<div class="bg-surface-container/60 backdrop-blur-[20px] border-t border-l border-white/10 rounded-xl p-6 shadow-2xl overflow-hidden">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-headline-md text-headline-md text-on-surface">Recent Ledger Entries</h3>
+<button class="font-label-caps text-label-caps text-primary-container hover:text-primary transition-colors flex items-center gap-1">
+                        View All
+                        <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-white/5">
+<th class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant">Txn Hash</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant">Type</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant">Amount</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant">Status</th>
+<th class="py-3 px-4 font-label-caps text-label-caps text-on-surface-variant text-right">Time</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm text-on-surface">
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors group">
+<td class="py-4 px-4 font-mono text-tertiary-fixed">0x8f...3a2b</td>
+<td class="py-4 px-4">Liquidity Provision</td>
+<td class="py-4 px-4">45,000 USDC</td>
+<td class="py-4 px-4">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-secondary-container/20 border border-secondary-container/30 text-secondary shadow-[inset_0_1px_2px_rgba(77,224,130,0.2)]">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+<span class="font-label-caps text-label-caps">Verified</span>
+</div>
+</td>
+<td class="py-4 px-4 text-right text-on-surface-variant">2 mins ago</td>
+</tr>
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors group">
+<td class="py-4 px-4 font-mono text-tertiary-fixed">0x1c...9d4f</td>
+<td class="py-4 px-4">Contract Execution</td>
+<td class="py-4 px-4">--</td>
+<td class="py-4 px-4">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-error/20 border border-error/30 text-error shadow-[inset_0_1px_2px_rgba(255,180,171,0.2)]">
+<span class="material-symbols-outlined text-[14px]" data-icon="warning">warning</span>
+<span class="font-label-caps text-label-caps">Flagged</span>
+</div>
+</td>
+<td class="py-4 px-4 text-right text-on-surface-variant">5 mins ago</td>
+</tr>
+<tr class="border-b border-white/5 hover:bg-white/5 transition-colors group">
+<td class="py-4 px-4 font-mono text-tertiary-fixed">0x4a...2e11</td>
+<td class="py-4 px-4">Asset Transfer</td>
+<td class="py-4 px-4">120.5 ETH</td>
+<td class="py-4 px-4">
+<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-secondary-container/20 border border-secondary-container/30 text-secondary shadow-[inset_0_1px_2px_rgba(77,224,130,0.2)]">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+<span class="font-label-caps text-label-caps">Verified</span>
+</div>
+</td>
+<td class="py-4 px-4 text-right text-on-surface-variant">12 mins ago</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div> <!-- End Dashboard Content -->
+<!-- Footer (Shared Component) -->
+<footer class="bg-slate-950 text-[#FFB7C5] font-['Manrope'] text-xs uppercase tracking-widest text-slate-500 w-full py-12 border-t border-white/5 mt-auto flex flex-col items-center justify-center gap-6 px-8 z-20 relative">
+<div class="flex gap-6 flex-wrap justify-center">
+<a class="text-slate-500 hover:text-white transition-colors" href="#">Whitepaper</a>
+<a class="text-slate-500 hover:text-white transition-colors" href="#">Governance</a>
+<a class="text-slate-500 hover:text-white transition-colors" href="#">API Docs</a>
+<a class="text-slate-500 hover:text-white transition-colors" href="#">Security Audit</a>
+</div>
+<p>© 2024 TrustChain Protocol. Decentralized Ledger Systems.</p>
+</footer>
+</main>
+</body></html>

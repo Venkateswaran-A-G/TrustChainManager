@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TrustChain - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#fbb3c1",
+                    "surface-container-lowest": "#0b0f10",
+                    "secondary": "#4de082",
+                    "inverse-surface": "#e0e3e5",
+                    "error-container": "#93000a",
+                    "error": "#ffb4ab",
+                    "tertiary-container": "#c2cae4",
+                    "surface-container-highest": "#323537",
+                    "surface-container-high": "#272a2c",
+                    "secondary-container": "#00b55d",
+                    "inverse-primary": "#864e5a",
+                    "on-tertiary-container": "#4d556b",
+                    "on-secondary-fixed-variant": "#005227",
+                    "primary-container": "#ffb7c5",
+                    "inverse-on-surface": "#2d3133",
+                    "on-tertiary-fixed": "#131b2e",
+                    "on-surface": "#e0e3e5",
+                    "surface-variant": "#323537",
+                    "on-primary": "#50212d",
+                    "outline-variant": "#514345",
+                    "on-tertiary-fixed-variant": "#3f465c",
+                    "on-secondary-fixed": "#00210c",
+                    "surface-tint": "#fbb3c1",
+                    "on-background": "#e0e3e5",
+                    "secondary-fixed-dim": "#4de082",
+                    "surface-bright": "#363a3b",
+                    "on-error-container": "#ffdad6",
+                    "on-error": "#690005",
+                    "outline": "#9e8c8f",
+                    "surface-container": "#1d2022",
+                    "primary": "#ffdee3",
+                    "on-secondary": "#003919",
+                    "on-secondary-container": "#003e1c",
+                    "surface": "#101415",
+                    "tertiary-fixed": "#dae2fd",
+                    "surface-container-low": "#191c1e",
+                    "primary-fixed": "#ffd9df",
+                    "tertiary-fixed-dim": "#bec6e0",
+                    "on-surface-variant": "#d6c2c4",
+                    "on-tertiary": "#283044",
+                    "on-primary-fixed": "#360c19",
+                    "secondary-fixed": "#6dfe9c",
+                    "surface-dim": "#101415",
+                    "background": "#101415",
+                    "tertiary": "#dfe6ff",
+                    "on-primary-fixed-variant": "#6b3743",
+                    "on-primary-container": "#7b4551"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "margin": "32px",
+                    "lg": "48px",
+                    "xs": "4px",
+                    "sm": "12px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "xl": "80px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Manrope"],
+                    "display-lg": ["Manrope"],
+                    "headline-md": ["Manrope"],
+                    "body-base": ["Manrope"],
+                    "label-caps": ["Manrope"]
+            },
+            "fontSize": {
+                    "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                    "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                    "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                    "body-base": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                    "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }]
+            }
+          }
+        }
+      }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .glass-panel {
+                @apply bg-surface-container-high/40 backdrop-blur-[20px] border-t border-l border-white/10 border-b border-r border-black/30 shadow-[0_8px_32px_rgba(0,0,0,0.4)];
+            }
+            .clay-button {
+                @apply bg-primary-container text-on-primary-container shadow-[inset_0_2px_4px_rgba(255,255,255,0.4),_0_0_15px_rgba(255,183,197,0.4)] transition-transform active:scale-95;
+            }
+            .neon-text-secondary {
+                @apply text-secondary-fixed drop-shadow-[0_0_8px_rgba(109,254,156,0.6)];
+            }
+            .neon-text-primary {
+                @apply text-primary-fixed-dim drop-shadow-[0_0_8px_rgba(251,179,193,0.5)];
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col font-body-base">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-slate-950/60 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-pink-200" style="font-variation-settings: 'FILL' 1;">security</span>
+<h1 class="text-xl font-black text-pink-200 tracking-tighter uppercase font-manrope font-bold tracking-widest text-xs">TrustChain</h1>
+</div>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-white/10 bg-surface-container-highest">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional, forward-leaning corporate headshot of a person, styled with high-contrast, moody lighting suitable for a dark mode interface. The background is a subtle, out-of-focus deep charcoal gradient, emphasizing the subject's confident and trustworthy expression. The overall aesthetic is sleek, modern, and aligned with a premium digital financial platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2GMmlIQH9hY3WjWqU0fX5kjsmbOn_3wGEZYvFZwjvfkxjXMhUWTiOS_KR-ln7VJRRVhNv57eHn_PUjwXt4r5bRf5PG9qthomoaZrx5ful6gzSYAb44GzGkrowyx2n3TLzJXJmKJkb3WYFQBbC4OKbQrIWhk0tIwSUn5KfZMZB86eeLryOs6zROeNI2b1mnLjM4mkykMHNCHzmEw9ckwCne7eMGYxwsUFmG5eqzf0GCuJsvesMugb724CkxNLQUksb88PiCfDhSrA"/>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow pt-[80px] pb-[100px] px-md flex flex-col gap-lg">
+<!-- Hero Section -->
+<section class="relative w-full rounded-[24px] overflow-hidden min-h-[320px] flex flex-col justify-end p-md border-t border-l border-white/10 shadow-[0_20px_40px_rgba(0,0,0,0.6)]">
+<div class="absolute inset-0 z-0">
+<img alt="Abstract 3D Background" class="w-full h-full object-cover opacity-80 mix-blend-screen" data-alt="A highly detailed, vibrant 3D abstract composition featuring floating geometric shapes like spheres and toruses, rendered in a sleek, glossy glassmorphism style. The scene is illuminated by striking neon pink and mint green lights against a deep, dark abyss background, creating a high-tech, futuristic financial aesthetic. The lighting is dramatic, highlighting the translucent materials and creating soft ambient glows around the objects. The mood is sophisticated, secure, and technologically advanced." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkva0Nj8jyrIXtO4xnvGb6641SHY7m0xqDlJ47dxfQ1cl_TQ967RIsHrbK0llWdBjjJRPnfxk9G4H5JQEjtBEB_mCmSHvKBg8-9ZPvfHOpdv0x0BYKqzoAHwA-JPmXOOvvxpxiku9swCQUU9PzvQS3YELUUW0vOILHCqIqzw1ritAn7-HkkuUlVHjzo4jyKdpOFLir4HG4Ys1TZYLlURxL9JaQTeDsFEls4QGjlRqVnkRn2mFqd6Vw3ge8uSx6nNhP4AVqANdNhUg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent"></div>
+</div>
+<div class="relative z-10 flex flex-col gap-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface">Luminous Network Active</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-[80%]">Real-time cryptographic verification and immutability tracking for your digital asset portfolio.</p>
+<div class="flex gap-sm mt-sm">
+<button class="clay-button font-label-caps text-label-caps py-sm px-md rounded-full flex-1 text-center">
+                        Start Audit
+                    </button>
+<button class="glass-panel font-label-caps text-label-caps py-sm px-md rounded-full flex-1 text-center text-on-surface hover:bg-surface-container-high/60 transition-colors">
+                        View Explorer
+                    </button>
+</div>
+</div>
+</section>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-2 gap-sm">
+<!-- Total Tracked (Full Width) -->
+<div class="col-span-2 glass-panel rounded-xl p-md flex flex-col gap-xs relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 rounded-full blur-3xl -mr-10 -mt-10 pointer-events-none"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">account_balance_wallet</span>
+                    Total Value Tracked
+                </span>
+<div class="font-display-lg text-display-lg neon-text-primary mt-xs">
+                    $2.4B
+                </div>
+<div class="flex items-center gap-xs mt-xs text-secondary-fixed">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span class="font-body-sm text-body-sm">+12.4% this epoch</span>
+</div>
+</div>
+<!-- Blocks Sealed -->
+<div class="glass-panel rounded-xl p-md flex flex-col gap-xs justify-between">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">layers</span>
+                    Sealed
+                </span>
+<div class="font-headline-md text-headline-md neon-text-secondary mt-sm">
+                    14.2M
+                </div>
+</div>
+<!-- Flagged TXS -->
+<div class="glass-panel rounded-xl p-md flex flex-col gap-xs justify-between relative overflow-hidden">
+<div class="absolute bottom-0 right-0 w-24 h-24 bg-error/10 rounded-full blur-2xl -mr-8 -mb-8 pointer-events-none"></div>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">warning</span>
+                    Flagged
+                </span>
+<div class="font-headline-md text-headline-md text-error drop-shadow-[0_0_8px_rgba(255,180,171,0.5)] mt-sm">
+                    3
+                </div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-slate-950/80 backdrop-blur-2xl rounded-t-3xl shadow-[0_-10px_50px_rgba(0,0,0,0.8)]">
+<!-- Home (Active) -->
+<button class="flex flex-col items-center justify-center bg-pink-200/10 text-pink-200 rounded-2xl px-4 py-1.5 shadow-[0_0_20px_rgba(255,183,197,0.3)] border border-pink-200/20 active:scale-90 duration-150 ease-out">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-manrope font-medium text-[10px] tracking-tight">Home</span>
+</button>
+<!-- Ledger (Inactive) -->
+<button class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:text-pink-100 transition-colors active:scale-90 duration-150 ease-out">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-manrope font-medium text-[10px] tracking-tight">Ledger</span>
+</button>
+<!-- Audit (Inactive) -->
+<button class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:text-pink-100 transition-colors active:scale-90 duration-150 ease-out">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-manrope font-medium text-[10px] tracking-tight">Audit</span>
+</button>
+<!-- Admin (Inactive) -->
+<button class="flex flex-col items-center justify-center text-slate-500 opacity-70 hover:text-pink-100 transition-colors active:scale-90 duration-150 ease-out">
+<span class="material-symbols-outlined">admin_panel_settings</span>
+<span class="font-manrope font-medium text-[10px] tracking-tight">Admin</span>
+</button>
+</nav>
+</body></html>

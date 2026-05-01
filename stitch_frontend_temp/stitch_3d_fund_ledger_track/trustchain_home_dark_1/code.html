@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TrustChain Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#1d2022",
+                        "inverse-surface": "#e0e3e5",
+                        "primary-fixed-dim": "#fbb3c1",
+                        "surface-container-lowest": "#0b0f10",
+                        "surface": "#101415",
+                        "surface-tint": "#fbb3c1",
+                        "primary-fixed": "#ffd9df",
+                        "on-background": "#e0e3e5",
+                        "on-surface": "#e0e3e5",
+                        "tertiary": "#dfe6ff",
+                        "on-tertiary-fixed-variant": "#3f465c",
+                        "outline-variant": "#514345",
+                        "on-primary-fixed": "#360c19",
+                        "surface-container-high": "#272a2c",
+                        "tertiary-fixed": "#dae2fd",
+                        "on-tertiary-container": "#4d556b",
+                        "on-secondary-fixed-variant": "#005227",
+                        "on-tertiary-fixed": "#131b2e",
+                        "surface-container-highest": "#323537",
+                        "on-secondary": "#003919",
+                        "outline": "#9e8c8f",
+                        "on-surface-variant": "#d6c2c4",
+                        "tertiary-container": "#c2cae4",
+                        "on-primary-container": "#7b4551",
+                        "tertiary-fixed-dim": "#bec6e0",
+                        "inverse-primary": "#864e5a",
+                        "on-error": "#690005",
+                        "secondary": "#4de082",
+                        "primary": "#ffdee3",
+                        "on-tertiary": "#283044",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-container": "#003e1c",
+                        "on-primary-fixed-variant": "#6b3743",
+                        "primary-container": "#ffb7c5",
+                        "secondary-container": "#00b55d",
+                        "secondary-fixed-dim": "#4de082",
+                        "error": "#ffb4ab",
+                        "surface-dim": "#101415",
+                        "surface-bright": "#363a3b",
+                        "on-primary": "#50212d",
+                        "secondary-fixed": "#6dfe9c",
+                        "surface-container-low": "#191c1e",
+                        "background": "#101415",
+                        "inverse-on-surface": "#2d3133",
+                        "error-container": "#93000a",
+                        "on-secondary-fixed": "#00210c",
+                        "surface-variant": "#323537"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin": "32px",
+                        "sm": "12px",
+                        "xl": "80px",
+                        "md": "24px",
+                        "xs": "4px",
+                        "lg": "48px",
+                        "gutter": "24px",
+                        "base": "8px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Manrope"],
+                        "body-base": ["Manrope"],
+                        "label-caps": ["Manrope"],
+                        "body-sm": ["Manrope"],
+                        "headline-md": ["Manrope"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "body-base": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "body-sm": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background-color: rgba(29, 32, 34, 0.6);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .clay-btn {
+            box-shadow: inset 0 -2px 5px rgba(0,0,0,0.2), 0 0 15px rgba(255, 183, 197, 0.4);
+        }
+        .text-glow-primary {
+            text-shadow: 0 0 15px rgba(255, 183, 197, 0.4);
+        }
+        .text-glow-secondary {
+            text-shadow: 0 0 15px rgba(77, 224, 130, 0.4);
+        }
+    
+        @keyframes float {
+            0% { transform: translate3d(0, 0, 0) rotate3d(0, 1, 0, 0deg); }
+            50% { transform: translate3d(0, -20px, 0) rotate3d(1, 1, 0, 2deg); }
+            100% { transform: translate3d(0, 0, 0) rotate3d(0, 1, 0, 0deg); }
+        }
+        @keyframes drift {
+            0% { background-position: 50% 50%; }
+            50% { background-position: 52% 48%; }
+            100% { background-position: 50% 50%; }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+            will-change: transform;
+        }
+        .animate-drift {
+            animation: drift 15s ease-in-out infinite;
+            background-size: 110% !important;
+            will-change: background-position;
+        }
+        .stat-card-hover {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            will-change: transform, box-shadow;
+        }
+        .stat-card-hover:hover {
+            transform: scale(1.03) translate3d(0, -5px, 0);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(255, 255, 255, 0.05);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-[#020617] text-on-background font-body-base min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-8 py-4 sticky top-0 z-50 bg-slate-950/60 backdrop-blur-[20px] docked full-width border-b border-white/10 shadow-2xl">
+<div class="flex items-center gap-md">
+<h1 class="text-2xl font-black tracking-tighter text-[#FFB7C5] drop-shadow-[0_0_15px_rgba(255,183,197,0.4)] font-['Manrope'] antialiased tracking-tight">TrustChain</h1>
+</div>
+<nav class="hidden md:flex items-center gap-md">
+<a class="text-[#FFB7C5] font-bold border-b-2 border-[#FFB7C5] pb-1 hover:text-[#FFB7C5] transition-colors duration-300 font-['Manrope'] antialiased tracking-tight" href="#">Home</a>
+<a class="text-slate-400 font-medium hover:text-[#FFB7C5] transition-colors duration-300 font-['Manrope'] antialiased tracking-tight" href="#">Ledger Explorer</a>
+<a class="text-slate-400 font-medium hover:text-[#FFB7C5] transition-colors duration-300 font-['Manrope'] antialiased tracking-tight" href="#">Risk Audit</a>
+<a class="text-slate-400 font-medium hover:text-[#FFB7C5] transition-colors duration-300 font-['Manrope'] antialiased tracking-tight" href="#">System Health</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="text-[#FFB7C5] hover:text-white transition-colors duration-300">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-[#FFB7C5] hover:text-white transition-colors duration-300">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+<button class="bg-[#FFB7C5] text-[#360c19] px-4 py-2 rounded-lg font-bold clay-btn hover:scale-95 transition-transform duration-200">Connect Node</button>
+</div>
+</header>
+<main class="flex-grow flex flex-col md:flex-row">
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="hidden md:flex flex-col pt-20 h-screen w-72 border-r border-white/10 shadow-[10px_0_30px_rgba(0,0,0,0.5)] bg-slate-950/40 backdrop-blur-[20px] fixed left-0 top-0 z-40">
+<div class="px-6 pb-8">
+<div class="flex items-center gap-4 mb-8">
+<img alt="Security Officer Profile" class="w-12 h-12 rounded-full object-cover border border-primary-container/30" data-alt="A professional headshot of a futuristic security officer in a high-tech corporate environment. The lighting is dramatic, emphasizing a sleek, dark aesthetic with subtle peach and mint neon accents reflecting on their uniform. The overall mood conveys absolute authority and technological sophistication, fitting the TrustChain brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUMe08BXMHhN2lhcyMuu3SpXloUIWGxT7dtj9OkWmOSO_FRXU1rEER_0iZ0mJ5c7nGwf0qyFCxYP5rb1YPcyW_vy5qj0pG32qU4qCoLOS1W68w91VgRgZfkfH6dszTFwU78fA8OSnROQ97bQjvYSbjazUv-TmGBGgEn3hizQchSFxrbPoMko89AoYoihp7qwsCF_Z0VJGthwtixhI_TxYaHhnX66jdhYF8K72mLyRLua6hPWmPzA2FoLLZ26fGdeVfNp4Ockrfahk"/>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">TrustChain Node</h2>
+<p class="font-body-sm text-body-sm text-outline">v2.4.0-Stable</p>
+</div>
+</div>
+<button class="w-full bg-primary-container text-on-primary-fixed px-4 py-3 rounded-lg font-bold clay-btn flex items-center justify-center gap-2 mb-8">
+<span class="material-symbols-outlined">add</span>
+                    Deploy Contract
+                </button>
+</div>
+<nav class="flex-grow px-4 flex flex-col gap-2">
+<a class="flex items-center gap-3 bg-white/5 text-[#FFB7C5] rounded-lg px-4 py-3 shadow-[inset_0_1px_2px_rgba(255,255,255,0.1)] border border-[#FFB7C5]/20 font-['Manrope'] text-sm font-semibold translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Home
+                </a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-white/5 hover:text-slate-200 transition-all font-['Manrope'] text-sm font-semibold" href="#">
+<span class="material-symbols-outlined">database</span>
+                    Ledger Explorer
+                </a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-white/5 hover:text-slate-200 transition-all font-['Manrope'] text-sm font-semibold" href="#">
+<span class="material-symbols-outlined">monitoring</span>
+                    Risk Audit
+                </a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-white/5 hover:text-slate-200 transition-all font-['Manrope'] text-sm font-semibold" href="#">
+<span class="material-symbols-outlined">health_metrics</span>
+                    System Health
+                </a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-white/5 hover:text-slate-200 transition-all font-['Manrope'] text-sm font-semibold" href="#">
+<span class="material-symbols-outlined">shield_person</span>
+                    Admin Portal
+                </a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-white/5 hover:text-slate-200 transition-all font-['Manrope'] text-sm font-semibold mt-auto mb-8" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-grow md:ml-72 p-margin max-w-7xl mx-auto w-full">
+<!-- Hero Section -->
+<section class="relative rounded-xl overflow-hidden mb-lg min-h-[400px] flex items-center justify-between p-lg glass-card">
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container/90 to-transparent z-10"></div>
+<!-- Background Image (Abstract 3D) -->
+<div class="absolute inset-0 z-0 bg-cover bg-center animate-drift" data-alt="A mesmerizing 3D abstract composition featuring floating geometric shapes in high-tech environments. The scene is illuminated by striking neon peach and mint green lights, casting soft, luminous glows against a deep, dark obsidian void. The aesthetic is heavily glassmorphic and futuristic, perfectly aligning with a sophisticated financial precision brand." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDvHmG-eIepvXWS9UwcgQOv4U89KWhg0rqBmYy3_sUNMCY6hmC9cS9roOvBw7msH0E2aJxFSlHJRJNjMf5wcahcWQNZQaFx9PjReKo8kl_HxZQ8_VQAPwhya6E1-UHYUgrL8XdwY8NWxXKeE5nDdsQgV9h5nji1Xvrr2Up4din5kOoIzBbrmk3IwEj0FObsRxDDmag-YFll8CV8N3CKyLc5YH5qVIHkA5l_eohD4WThN_NhLI49qu6CZJ4DgU4Us01tSw62KO15dQg');"></div>
+<div class="relative z-20 max-w-2xl animate-float">
+<h2 class="font-display-lg text-display-lg text-on-surface mb-sm">Secure Your <br/><span class="text-primary-container text-glow-primary">Digital Assets</span></h2>
+<p class="font-body-base text-body-base text-outline mb-md max-w-lg">Advanced decentralized ledger systems providing unprecedented clarity and professional rigor for modern asset managers.</p>
+<div class="flex gap-sm">
+<button class="bg-primary-container text-on-primary-fixed px-6 py-3 rounded-lg font-bold clay-btn hover:scale-95 transition-transform duration-200">Start Audit</button>
+<button class="bg-surface-variant text-on-surface px-6 py-3 rounded-lg font-bold hover:bg-surface-container-highest transition-colors duration-200 border border-outline-variant">View Explorer</button>
+</div>
+</div>
+</section>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-lg">
+<div class="glass-card rounded-xl p-md flex flex-col justify-between h-48 relative overflow-hidden group stat-card-hover">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-primary-container/10 rounded-full blur-2xl group-hover:bg-primary-container/20 transition-colors"></div>
+<div>
+<p class="font-label-caps text-label-caps text-outline uppercase tracking-widest mb-xs">Total Tracked</p>
+<h3 class="font-display-lg text-display-lg text-on-surface">$4.2B</h3>
+</div>
+<div class="flex items-center gap-2 text-secondary-fixed-dim text-glow-secondary">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="font-body-sm text-body-sm">+12.5% this week</span>
+</div>
+</div>
+<div class="glass-card rounded-xl p-md flex flex-col justify-between h-48 relative overflow-hidden group stat-card-hover">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-secondary-fixed-dim/10 rounded-full blur-2xl group-hover:bg-secondary-fixed-dim/20 transition-colors"></div>
+<div>
+<p class="font-label-caps text-label-caps text-outline uppercase tracking-widest mb-xs">Blocks Sealed</p>
+<h3 class="font-display-lg text-display-lg text-on-surface">8.4M</h3>
+</div>
+<div class="flex items-center gap-2 text-outline-variant">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span class="font-body-sm text-body-sm">100% integrity</span>
+</div>
+</div>
+<div class="glass-card rounded-xl p-md flex flex-col justify-between h-48 relative overflow-hidden group stat-card-hover">
+<div class="absolute -right-8 -top-8 w-32 h-32 bg-error/10 rounded-full blur-2xl group-hover:bg-error/20 transition-colors"></div>
+<div>
+<p class="font-label-caps text-label-caps text-outline uppercase tracking-widest mb-xs">Flagged Txs</p>
+<h3 class="font-display-lg text-display-lg text-on-surface">24</h3>
+</div>
+<div class="flex items-center gap-2 text-error">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span class="font-body-sm text-body-sm">Requires review</span>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full flex flex-col items-center justify-center gap-6 px-8 py-12 border-t border-white/5 bg-slate-950 md:ml-72 md:w-[calc(100%-18rem)]">
+<div class="flex gap-8">
+<a class="font-['Manrope'] text-xs uppercase tracking-widest text-slate-500 hover:text-white transition-colors" href="#">Whitepaper</a>
+<a class="font-['Manrope'] text-xs uppercase tracking-widest text-slate-500 hover:text-white transition-colors" href="#">Governance</a>
+<a class="font-['Manrope'] text-xs uppercase tracking-widest text-slate-500 hover:text-white transition-colors" href="#">API Docs</a>
+<a class="font-['Manrope'] text-xs uppercase tracking-widest text-slate-500 hover:text-white transition-colors" href="#">Security Audit</a>
+</div>
+<p class="font-['Manrope'] text-xs uppercase tracking-widest text-slate-500">© 2024 TrustChain Protocol. Decentralized Ledger Systems.</p>
+</footer>
+</body></html>

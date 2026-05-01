@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TrustChain - Home</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Work+Sans:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "outline": "#837375",
+                      "on-secondary-fixed": "#002022",
+                      "on-surface-variant": "#514345",
+                      "surface-variant": "#e2e2e2",
+                      "surface-dim": "#dadada",
+                      "on-primary-fixed": "#360c19",
+                      "on-primary-container": "#7b4551",
+                      "on-tertiary-container": "#555555",
+                      "inverse-on-surface": "#f0f1f1",
+                      "primary": "#864e5a",
+                      "secondary-fixed": "#7df4ff",
+                      "on-secondary": "#ffffff",
+                      "tertiary-fixed": "#e2e2e2",
+                      "on-tertiary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "primary-container": "#ffb7c5",
+                      "background": "#f9f9f9",
+                      "outline-variant": "#d6c2c4",
+                      "secondary": "#006970",
+                      "on-primary": "#ffffff",
+                      "primary-fixed": "#ffd9df",
+                      "on-error": "#ffffff",
+                      "on-tertiary-fixed": "#1b1b1b",
+                      "surface-container-high": "#e8e8e8",
+                      "surface-bright": "#f9f9f9",
+                      "secondary-container": "#00eefc",
+                      "error-container": "#ffdad6",
+                      "tertiary": "#5e5e5e",
+                      "surface-tint": "#864e5a",
+                      "inverse-primary": "#fbb3c1",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#00dbe9",
+                      "on-tertiary-fixed-variant": "#474747",
+                      "inverse-surface": "#2f3131",
+                      "error": "#ba1a1a",
+                      "tertiary-fixed-dim": "#c6c6c6",
+                      "on-primary-fixed-variant": "#6b3743",
+                      "on-secondary-fixed-variant": "#004f54",
+                      "surface-container": "#eeeeee",
+                      "surface-container-low": "#f3f3f4",
+                      "on-surface": "#1a1c1c",
+                      "surface-container-highest": "#e2e2e2",
+                      "on-background": "#1a1c1c",
+                      "surface": "#f9f9f9",
+                      "primary-fixed-dim": "#fbb3c1",
+                      "tertiary-container": "#cacaca",
+                      "on-secondary-container": "#00686f"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-padding": "40px",
+                      "gutter": "24px",
+                      "unit": "8px",
+                      "section-margin": "80px",
+                      "element-gap": "16px"
+              },
+              "fontFamily": {
+                      "label-caps": [
+                              "Work Sans"
+                      ],
+                      "headline-md": [
+                              "Manrope"
+                      ],
+                      "headline-lg": [
+                              "Manrope"
+                      ],
+                      "body-md": [
+                              "Manrope"
+                      ],
+                      "body-lg": [
+                              "Manrope"
+                      ],
+                      "display-lg": [
+                              "Manrope"
+                      ],
+                      "data-display": [
+                              "Work Sans"
+                      ]
+              },
+              "fontSize": {
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.1em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "800"
+                              }
+                      ],
+                      "data-display": [
+                              "20px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "500"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px rgba(134, 78, 90, 0.08);
+        }
+        
+        .clay-button {
+            background-color: theme('colors.primary-container');
+            box-shadow: 
+                6px 6px 16px rgba(134, 78, 90, 0.15),
+                -6px -6px 16px rgba(255, 255, 255, 0.9),
+                inset 2px 2px 4px rgba(255, 255, 255, 0.6),
+                inset -2px -2px 4px rgba(134, 78, 90, 0.1);
+            transition: all 0.2s ease;
+        }
+        
+        .clay-button:active {
+            box-shadow: 
+                2px 2px 8px rgba(134, 78, 90, 0.1),
+                -2px -2px 8px rgba(255, 255, 255, 0.9),
+                inset 4px 4px 8px rgba(134, 78, 90, 0.15),
+                inset -4px -4px 8px rgba(255, 255, 255, 0.6);
+            transform: scale(0.98);
+        }
+
+        .clay-card {
+            background-color: theme('colors.surface');
+            box-shadow: 
+                8px 8px 20px rgba(134, 78, 90, 0.08),
+                -8px -8px 20px rgba(255, 255, 255, 0.8);
+        }
+      </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-[120px] font-body-md text-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="bg-white/60 dark:bg-slate-900/60 backdrop-blur-2xl text-rose-300 dark:text-rose-200 font-manrope font-bold text-slate-900 dark:text-slate-50 docked full-width top-0 shadow-sm fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[28px] text-primary" data-icon="account_balance">account_balance</span>
+<span class="text-xl font-extrabold tracking-tight text-slate-800 dark:text-slate-100 font-headline-md">TrustChain</span>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high border-2 border-white shadow-[2px_2px_8px_rgba(0,0,0,0.1)] overflow-hidden">
+<img alt="User Profile Avatar" class="w-full h-full object-cover" data-alt="A clean, highly realistic portrait of a professional individual used as a user avatar profile picture. Soft, flattering studio lighting highlights the face against a neutral, light-mode compatible background. The overall aesthetic is trustworthy and premium, suitable for a sophisticated financial application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUSDMQa_2bPs0HETem702hFEwLPrX8SmF5le42vDGswJ5gmsvq7zRPRpnIY2WuXM_g6q1UFkUO5adYiA7Ct3M0uggtg6pfuX9HM3yjP5vtzG6IM9GzByCcjshVygD9-KLUMqLoqnIt6-nNPpzSx2nXSbsc5kZ_vhHZXI8MeIJgn29XJnSsdj8DRLfcqxLgqFNPZSH3-stqxEkdLToepeos-ct0GyhI78AJjr18usFwClAPaeUBmf84pVpn0jC7BEOCDMtzbXejTIU"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-[90px] px-4 md:px-container-padding max-w-7xl mx-auto space-y-element-gap">
+<!-- Hero Section -->
+<section class="relative w-full rounded-[32px] overflow-hidden glass-panel min-h-[340px] flex flex-col justify-end p-6 md:p-8 mt-4" data-alt="A vibrant, immersive 3D abstract composition featuring soft, matte-textured geometric spheres floating seamlessly against a light pastel background. The color palette blends soft peach and mint green hues to evoke a sense of modern digital finance and high-end aesthetic. The lighting is soft and volumetric, creating gentle clay-like drop shadows that emphasize depth and tangibility without feeling harsh. A clean, sophisticated light-mode environment." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBvaxyFzXXoHU3obCHiycp01t9ijGzj1Vwfo7Qkbi5xqexc0-yVZilTFxRKagJBNzp__CPGIB6dH7JJEF-zaL7_0FC2USTL6UujlTTNd1EG6PQVrSZ6doZf64FVSKBnrFwh2Yj9WUd5j8yto1_aOxziBSqBudjVa9tQeiM0Gc1kv_A9FYM5_wc84wv6WqWJKC1sUNqy8AJcMvDL6Ao5DnYLtAhPkphWwcJdiBtolXcTbnOIRXKeygTpaHjT5f-yvwy94rL1d7A-C6E'); background-size: cover; background-position: center;">
+<div class="absolute inset-0 bg-gradient-to-t from-white/90 via-white/40 to-transparent"></div>
+<div class="relative z-10 max-w-lg">
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/70 backdrop-blur-md border border-white/50 shadow-sm mb-4">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed shadow-[0_0_8px_rgba(125,244,255,0.8)]"></span>
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Network Secure</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2 drop-shadow-sm leading-tight">
+                    Secure Your Assets
+                </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6 max-w-md">
+                    Immersive financial tracking with zero-knowledge proof auditing. Tangible, transparent, and always under your control.
+                </p>
+<div class="flex flex-wrap items-center gap-4">
+<button class="clay-button rounded-full px-6 py-3 font-headline-md text-[16px] text-on-primary-container font-semibold flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]" data-icon="shield">shield</span>
+                        Start Audit
+                    </button>
+<button class="glass-panel rounded-full px-6 py-3 font-headline-md text-[16px] text-primary font-semibold flex items-center gap-2 hover:bg-white/80 transition-colors">
+                        View Explorer
+                    </button>
+</div>
+</div>
+</section>
+<!-- Metrics Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-element-gap mt-element-gap">
+<!-- Main Metric: Total Value -->
+<div class="md:col-span-8 clay-card rounded-[24px] p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-6 opacity-20 pointer-events-none transform group-hover:scale-110 transition-transform duration-700">
+<span class="material-symbols-outlined text-[120px] text-primary" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<h2 class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-2">Total Value Tracked</h2>
+<div class="flex items-baseline gap-2 mb-4">
+<span class="font-display-lg text-[40px] md:text-display-lg text-on-surface tracking-tight">$24,592,100</span>
+<span class="font-data-display text-data-display text-secondary-container bg-secondary-container/10 px-2 py-0.5 rounded-md flex items-center text-[14px]">
+<span class="material-symbols-outlined text-[16px] mr-1" data-icon="trending_up">trending_up</span> 4.2%
+                    </span>
+</div>
+<div class="h-16 w-full relative mt-4">
+<!-- Faux smooth chart line using gradients -->
+<div class="absolute bottom-0 left-0 w-full h-full bg-gradient-to-t from-secondary-fixed/20 to-transparent rounded-b-lg"></div>
+<svg class="absolute bottom-0 w-full h-full" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M0,100 C20,80 40,90 60,40 C80,10 90,30 100,20 L100,100 Z" fill="url(#chart-gradient)" opacity="0.3"></path>
+<path d="M0,100 C20,80 40,90 60,40 C80,10 90,30 100,20" fill="none" stroke="theme('colors.secondary-fixed')" stroke-linecap="round" stroke-width="3"></path>
+<defs>
+<lineargradient id="chart-gradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="theme('colors.secondary-fixed')" stop-opacity="0.8"></stop>
+<stop offset="100%" stop-color="theme('colors.secondary-fixed')" stop-opacity="0"></stop>
+</lineargradient>
+</defs>
+</svg>
+</div>
+</div>
+<div class="md:col-span-4 flex flex-col gap-element-gap">
+<!-- Secondary Metric: Blocks Sealed -->
+<div class="glass-panel rounded-[24px] p-6 flex-1 flex flex-col justify-center">
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant uppercase">Blocks Sealed</h2>
+<span class="material-symbols-outlined text-primary p-2 bg-primary/10 rounded-full" data-icon="layers">layers</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-on-surface">
+                        14,092
+                    </div>
+<div class="text-[13px] text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed inline-block"></span> Syncing optimal
+                    </div>
+</div>
+<!-- Tertiary Metric: Flagged -->
+<div class="clay-card rounded-[24px] p-6 flex-1 flex flex-col justify-center">
+<div class="flex items-center justify-between mb-2">
+<h2 class="font-label-caps text-label-caps text-on-surface-variant uppercase">Flagged Tx</h2>
+<span class="material-symbols-outlined text-error p-2 bg-error-container rounded-full" data-icon="flag">flag</span>
+</div>
+<div class="font-headline-lg text-headline-lg text-on-surface">
+                        3
+                    </div>
+<div class="text-[13px] text-error mt-1">
+                        Requires manual review
+                    </div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-white/70 dark:bg-slate-900/70 backdrop-blur-3xl text-rose-300 dark:text-rose-200 font-manrope text-[11px] font-semibold fixed bottom-0 w-full rounded-t-[32px] shadow-[0_-10px_25px_-5px_rgba(0,0,0,0.05)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-4 md:hidden">
+<!-- Active: Home -->
+<a class="flex flex-col items-center justify-center text-rose-400 dark:text-rose-300 bg-white/50 dark:bg-slate-800/50 shadow-[inset_4px_4px_8px_rgba(0,0,0,0.05),inset_-4px_-4px_8px_rgba(255,255,255,0.8)] rounded-2xl p-2 mx-1 scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-[24px] mb-1" data-icon="home" data-weight="fill" style="font-variation-settings: 'FILL' 1;">home</span>
+<span>Home</span>
+</a>
+<!-- Inactive: Ledger -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-rose-300 dark:hover:text-rose-200 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px] mb-1" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span>Ledger</span>
+</a>
+<!-- Inactive: Audit -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-rose-300 dark:hover:text-rose-200 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px] mb-1" data-icon="fact_check">fact_check</span>
+<span>Audit</span>
+</a>
+<!-- Inactive: Admin -->
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-rose-300 dark:hover:text-rose-200 transition-colors" href="#">
+<span class="material-symbols-outlined text-[24px] mb-1" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span>Admin</span>
+</a>
+</nav>
+</body></html>

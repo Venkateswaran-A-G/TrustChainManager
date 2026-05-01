@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TrustChain - Audit Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Work+Sans:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "outline": "#837375",
+                        "on-secondary-fixed": "#002022",
+                        "on-surface-variant": "#514345",
+                        "surface-variant": "#e2e2e2",
+                        "surface-dim": "#dadada",
+                        "on-primary-fixed": "#360c19",
+                        "on-primary-container": "#7b4551",
+                        "on-tertiary-container": "#555555",
+                        "inverse-on-surface": "#f0f1f1",
+                        "primary": "#864e5a",
+                        "secondary-fixed": "#7df4ff",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "primary-container": "#ffb7c5",
+                        "background": "#f9f9f9",
+                        "outline-variant": "#d6c2c4",
+                        "secondary": "#006970",
+                        "on-primary": "#ffffff",
+                        "primary-fixed": "#ffd9df",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed": "#1b1b1b",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-bright": "#f9f9f9",
+                        "secondary-container": "#00eefc",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#5e5e5e",
+                        "surface-tint": "#864e5a",
+                        "inverse-primary": "#fbb3c1",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#00dbe9",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "inverse-surface": "#2f3131",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "on-primary-fixed-variant": "#6b3743",
+                        "on-secondary-fixed-variant": "#004f54",
+                        "surface-container": "#eeeeee",
+                        "surface-container-low": "#f3f3f4",
+                        "on-surface": "#1a1c1c",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-background": "#1a1c1c",
+                        "surface": "#f9f9f9",
+                        "primary-fixed-dim": "#fbb3c1",
+                        "tertiary-container": "#cacaca",
+                        "on-secondary-container": "#00686f"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "container-padding": "40px",
+                        "gutter": "24px",
+                        "unit": "8px",
+                        "section-margin": "80px",
+                        "element-gap": "16px"
+                    },
+                    fontFamily: {
+                        "label-caps": ["Work Sans"],
+                        "headline-md": ["Manrope"],
+                        "headline-lg": ["Manrope"],
+                        "body-md": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "display-lg": ["Manrope"],
+                        "data-display": ["Work Sans"]
+                    },
+                    fontSize: {
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "data-display": ["20px", { "lineHeight": "1.2", "fontWeight": "500" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 8px 32px 0 rgba(134, 78, 90, 0.05);
+        }
+        .clay-card {
+            background: #f9f9f9;
+            border-radius: 1.5rem;
+            box-shadow: 
+                8px 8px 16px rgba(134, 78, 90, 0.08),
+                -8px -8px 16px rgba(255, 255, 255, 0.9),
+                inset 2px 2px 4px rgba(255, 255, 255, 0.8),
+                inset -2px -2px 4px rgba(134, 78, 90, 0.03);
+        }
+        .clay-card-alert {
+            background: #fffafa;
+            border-radius: 1rem;
+            box-shadow: 
+                4px 4px 10px rgba(186, 26, 26, 0.08),
+                -4px -4px 10px rgba(255, 255, 255, 0.9),
+                inset 1px 1px 2px rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 218, 214, 0.5);
+        }
+        .clay-button {
+            background: #ffb7c5;
+            box-shadow: 
+                4px 4px 8px rgba(134, 78, 90, 0.15),
+                -4px -4px 8px rgba(255, 255, 255, 0.8),
+                inset 2px 2px 4px rgba(255, 255, 255, 0.5),
+                inset -2px -2px 4px rgba(134, 78, 90, 0.1);
+            transition: all 0.2s ease;
+        }
+        .clay-button:active {
+            box-shadow: 
+                2px 2px 4px rgba(134, 78, 90, 0.1),
+                -2px -2px 4px rgba(255, 255, 255, 0.5),
+                inset 4px 4px 8px rgba(134, 78, 90, 0.15),
+                inset -4px -4px 8px rgba(255, 255, 255, 0.8);
+        }
+        .scan-circle {
+            background: conic-gradient(from 0deg, #00eefc, #006970, #ffb7c5, #00eefc);
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(0, 238, 252, 0.3), inset 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+        .inner-scan {
+            background: #f9f9f9;
+            border-radius: 50%;
+            box-shadow: inset 4px 4px 8px rgba(134, 78, 90, 0.1), inset -4px -4px 8px rgba(255, 255, 255, 0.9);
+        }
+        
+        /* Hide scrollbar for clean mobile look */
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background antialiased min-h-screen pb-[100px] pt-[80px]">
+<!-- TopAppBar (Hidden on md as per spec, but since this is specifically a mobile view prompt, we show it) -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-white/60 dark:bg-slate-900/60 backdrop-blur-2xl shadow-sm md:hidden">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-rose-300 dark:text-rose-200">account_balance</span>
+<span class="font-manrope font-extrabold text-xl tracking-tight text-slate-800 dark:text-slate-100">TrustChain</span>
+</div>
+<img alt="User Profile Avatar" class="w-8 h-8 rounded-full border border-white/40 shadow-sm object-cover" data-alt="A close-up, high-quality portrait of a professional individual looking confident. The lighting is soft and studio-quality, emphasizing a modern, trustworthy corporate aesthetic. Background is a neutral, light-mode suitable gradient. High resolution, sharp focus." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQfJxYSD6o2o5oWco0aNPh_JiZRsucwU2nlEdXhOK_y15JoEOGN-2nDyLm0HBSnYFYSElaOvBSQ8FS1BHI1dPuZZQ8lU7G0RrB0L8A-G3luskf5iph0hA0izctnRKmdAlbWuZhyx-SWRbSceQTUko47rFBkwMkQH6lKje6kTcL2cZV5pMhF9dU09-hUNhdSFOxeM9jFVSYqFBn2gylr-XXWnSH6brc-RZO-o5AHDTxpfL03pSHZdxgShTED_8_YR3LAuOVa74pPPg"/>
+</header>
+<main class="px-gutter flex flex-col gap-8 max-w-md mx-auto">
+<!-- Header Section -->
+<section class="mt-4">
+<h1 class="font-headline-lg text-headline-lg text-primary">Auditor View</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">System integrity at 94%</p>
+</section>
+<!-- Circular Progress Indicator -->
+<section class="flex flex-col items-center justify-center py-6">
+<div class="relative w-48 h-48 rounded-full flex items-center justify-center clay-card">
+<div class="absolute inset-0 rounded-full scan-circle opacity-80" style="clip-path: polygon(50% 50%, 50% 0, 100% 0, 100% 50%);"></div>
+<div class="relative w-40 h-40 inner-scan flex flex-col items-center justify-center z-10">
+<span class="material-symbols-outlined text-4xl text-secondary mb-1">radar</span>
+<span class="font-data-display text-data-display text-primary">Scanning</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">Deep Network</span>
+</div>
+</div>
+</section>
+<!-- Risk Alerts Section -->
+<section class="flex flex-col gap-element-gap">
+<div class="flex justify-between items-end mb-2">
+<h2 class="font-headline-md text-headline-md text-on-surface">Risk Alerts</h2>
+<span class="font-label-caps text-label-caps text-error bg-error-container px-2 py-1 rounded-full">2 Critical</span>
+</div>
+<div class="clay-card-alert p-4 flex gap-4 items-start">
+<div class="bg-error-container text-error rounded-full p-2 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">Smart Contract Vulnerability</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">Reentrancy risk detected in EscrowPool_v2.sol.</p>
+<div class="mt-3 flex gap-2">
+<button class="font-label-caps text-label-caps text-on-error bg-error px-4 py-2 rounded-lg shadow-sm">Review Code</button>
+</div>
+</div>
+</div>
+<div class="clay-card-alert p-4 flex gap-4 items-start">
+<div class="bg-primary-fixed text-primary rounded-full p-2 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">policy</span>
+</div>
+<div>
+<h3 class="font-body-lg text-body-lg font-semibold text-on-surface">KYC Breach Attempt</h3>
+<p class="font-body-md text-body-md text-on-surface-variant text-sm mt-1">Multiple failed validations from IP block 192.168.x.x.</p>
+<div class="mt-3 flex gap-2">
+<button class="font-label-caps text-label-caps text-primary bg-primary-container px-4 py-2 rounded-lg shadow-sm">Isolate Node</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Active Investigations Section -->
+<section class="flex flex-col gap-element-gap mb-8">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-2">Active Investigations</h2>
+<div class="glass-card rounded-xl p-4 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="bg-surface-container-high rounded-full w-10 h-10 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">search</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface">Node Desync Issue</h4>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Started 2h ago</p>
+</div>
+</div>
+<span class="font-label-caps text-label-caps text-secondary-fixed-dim bg-secondary-fixed/10 px-3 py-1 rounded-full">In Progress</span>
+</div>
+<div class="glass-card rounded-xl p-4 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="bg-surface-container-high rounded-full w-10 h-10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">account_balance_wallet</span>
+</div>
+<div>
+<h4 class="font-body-md text-body-md font-semibold text-on-surface">Large Wallet Transfer</h4>
+<p class="font-label-caps text-label-caps text-on-surface-variant">Pending Audit</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-8 pt-4 bg-white/70 dark:bg-slate-900/70 backdrop-blur-3xl rounded-t-[32px] shadow-[0_-10px_25px_-5px_rgba(0,0,0,0.05)] md:hidden border-t-0">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-rose-300 dark:hover:text-rose-200 transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">home</span>
+<span class="font-manrope text-[11px] font-semibold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-rose-300 dark:hover:text-rose-200 transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">account_balance_wallet</span>
+<span class="font-manrope text-[11px] font-semibold">Ledger</span>
+</a>
+<a class="flex flex-col items-center justify-center text-rose-400 dark:text-rose-300 bg-white/50 dark:bg-slate-800/50 shadow-[inset_4px_4px_8px_rgba(0,0,0,0.05),inset_-4px_-4px_8px_rgba(255,255,255,0.8)] rounded-2xl p-2 mx-1 transform scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 1;">fact_check</span>
+<span class="font-manrope text-[11px] font-semibold">Audit</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-2 hover:text-rose-300 dark:hover:text-rose-200 transition-colors" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">admin_panel_settings</span>
+<span class="font-manrope text-[11px] font-semibold">Admin</span>
+</a>
+</nav>
+</body></html>
