@@ -99,7 +99,7 @@ class TransactionViewSet(viewsets.ModelViewSet):
         transaction.save()
         return Response({'status': 'Transaction rejected'})
 
-    @action(detail=True, methods=['get'], permission_classes=[IsAuthenticated])
+    @action(detail=True, methods=['get'], permission_classes=[IsAuditor])
     def explain(self, request, pk=None):
         """Return AI risk explanation for a specific transaction."""
         transaction = self.get_object()
@@ -185,7 +185,7 @@ class TransactionViewSet(viewsets.ModelViewSet):
 
 class DisburseView(generics.ListAPIView):
     """Endpoint for the 3D visualization frontend — returns all transactions with risk data."""
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsAuditor]
     serializer_class = DisburseSerializer
 
     def get_queryset(self):
