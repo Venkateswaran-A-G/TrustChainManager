@@ -82,3 +82,24 @@ class PublicTransactionSerializer(serializers.ModelSerializer):
     class Meta:
         model = Transaction
         fields = ['block_height', 'scheme_name', 'amount', 'status', 'created_at', 'blockchain_anchored']
+
+
+class DisburseSerializer(serializers.ModelSerializer):
+    """Serializer for the 3D visualization — returns all fields needed for the frontend."""
+    class Meta:
+        model = Transaction
+        fields = [
+            'id',
+            'block_height',
+            'scheme_name',
+            'amount',
+            'transaction_type',
+            'risk_score',
+            'anomaly_flag',
+            'status',
+            'ledger_hash',
+            'previous_hash',
+            'blockchain_anchored',
+            'blockchain_tx_hash',
+            'created_at',
+        ]

@@ -6,7 +6,7 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
     TokenVerifyView,
 )
-from core.views import TransactionViewSet, PublicTransactionView, ChainStatsView
+from core.views import TransactionViewSet, PublicTransactionView, ChainStatsView, DisburseView
 
 router = DefaultRouter()
 router.register(r'transactions', TransactionViewSet, basename='transaction')
@@ -23,6 +23,9 @@ urlpatterns = [
     path('api/', include(router.urls)),
     path('api/public/transactions/', PublicTransactionView.as_view(), name='public-transactions'),
     path('api/stats/', ChainStatsView.as_view(), name='chain-stats'),
+
+    # 3D Visualization endpoint
+    path('api/disburse/', DisburseView.as_view(), name='disburse'),
 
     # Blockchain anchor endpoints
     path('api/blockchain/anchor/', include('blockchain.urls')),

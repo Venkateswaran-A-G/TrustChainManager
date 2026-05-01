@@ -1,0 +1,1414 @@
+You are tasked with building TrustChain, a production-ready Django REST API for government fund disbursement security using AI anomaly detection, tamper-proof hash-chain ledger, and Polygon blockchain anchoring.
+
+═══════════════════════════════════════════════════════════════
+📋 PROJECT REQUIREMENTS OVERVIEW
+═══════════════════════════════════════════════════════════════
+
+PROJECT NAME: TrustChain
+PURPOSE: Prevent ghost beneficiaries and duplicate claims in government welfare schemes
+TECH STACK: Django 4.2+, DRF, PostgreSQL, web3.py, scikit-learn, JWT
+DEPLOYMENT TARGET: Replit → Production-ready architecture
+
+═══════════════════════════════════════════════════════════════
+🏗️ COMPLETE PROJECT STRUCTURE TO GENERATE
+═══════════════════════════════════════════════════════════════
+
+trustchain_project/
+├── manage.py
+├── requirements.txt
+├── .env.example
+├── README.md
+├── trustchain_project/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── wsgi.py
+│   └── asgi.py
+├── core/
+│   ├── __init__.py
+│   ├── models.py              # Hash-chain transaction model
+│   ├── serializers.py         # DRF serializers with validation
+│   ├── views.py               # RBAC-enabled API views
+│   ├── permissions.py         # Custom permission classes
+│   ├── admin.py               # Django admin configuration
+│   ├── apps.py
+│   ├── migrations/
+│   │   └── __init__.py
+│   └── management/
+│       └── commands/
+│           └── setup_roles.py  # Auto-create user roles
+├── ai_service/
+│   ├── __init__.py
+│   ├── anomaly_detector.py    # Isolation Forest ML model
+│   ├── risk_scorer.py         # Risk calculation logic
+│   └── model_trainer.py       # Model training utility
+├── blockchain/
+│   ├── __init__.py
+│   ├── polygon_anchor.py      # web3.py Polygon integration
+│   └── batch_processor.py     # Batch hash anchoring
+├── middleware/
+│   ├── __init__.py
+│   ├── rate_limiter.py        # API rate limiting
+│   └── audit_logger.py        # Comprehensive audit logging
+└── tests/
+    ├── __init__.py
+    ├── test_models.py
+    ├── test_views.py
+    └── test_blockchain.py
+
+═══════════════════════════════════════════════════════════════
+📦 1. GENERATE requirements.txt
+═══════════════════════════════════════════════════════════════
+
+Django==4.2.7
+djangorestframework==3.14.0
+djangorestframework-simplejwt==5.3.0
+psycopg2-binary==2.9.9
+python-decouple==3.8
+django-cors-headers==4.3.1
+django-ratelimit==4.1.0
+web3==6.11.3
+scikit-learn==1.3.2
+numpy==1.26.2
+pandas==2.1.3
+celery==5.3.4
+redis==5.0.1
+gunicorn==21.2.0
+whitenoise==6.6.0
+python-dotenv==1.0.0
+
+═══════════════════════════════════════════════════════════════
+🔐 2. GENERATE .env.example
+═══════════════════════════════════════════════════════════════
+
+# Django Settings
+SECRET_KEY=your-secret-key-here-change-in-production
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1,.replit.dev
+
+# Database
+DATABASE_URL=postgresql://user:password@localhost:5432/trustchain_db
+
+# JWT Settings
+JWT_ACCESS_TOKEN_LIFETIME=60
+JWT_REFRESH_TOKEN_LIFETIME=1440
+
+# Blockchain Settings
+POLYGON_RPC_URL=https://polygon-rpc.com
+POLYGON_CHAIN_ID=137
+ANCHOR_WALLET_PRIVATE_KEY=your-private-key-here
+ANCHOR_CONTRACT_ADDRESS=0xYourContractAddressHere
+
+# AI Service
+ANOMALY_THRESHOLD=0.65
+RISK_HIGH_THRESHOLD=0.75
+
+# Security
+CORS_ALLOWED_ORIGINS=http://localhost:3000,https://your-webpeach-domain.com
+RATE_LIMIT_PER_HOUR=1000
+
+═══════════════════════════════════════════════════════════════
+⚙️ 3. GENERATE trustchain_project/settings.py
+═══════════════════════════════════════════════════════════════
+
+CRITICAL REQUIREMENTS:
+- Use python-decouple for environment variables
+- Configure PostgreSQL as the database
+- Add REST_FRAMEWORK settings with JWT authentication
+- Configure CORS headers with strict origin checking
+- Add rate limiting middleware
+- Set up custom user model if needed (or use Django's default with extended profile)
+- Configure static files with WhiteNoise
+- Add security settings (SECURE_SSL_REDIRECT, HSTS, etc. for production)
+
+INSTALLED_APPS must include:
+- django.contrib.admin
+- django.contrib.auth
+- django.contrib.contenttypes
+- django.contrib.sessions
+- django.contrib.messages
+- django.contrib.staticfiles
+- rest_framework
+- rest_framework_simplejwt
+- corsheaders
+- core
+- ai_service
+- blockchain
+
+MIDDLEWARE must include (in order):
+- django.middleware.security.SecurityMiddleware
+- whitenoise.middleware.WhiteNoiseMiddleware
+- django.contrib.sessions.middleware.SessionMiddleware
+- corsheaders.middleware.CorsMiddleware
+- django.middleware.common.CommonMiddleware
+- django.middleware.csrf.CsrfViewMiddleware
+- django.contrib.auth.middleware.AuthenticationMiddleware
+- django.contrib.messages.middleware.MessageMiddleware
+- django.middleware.clickjacking.XFrameOptionsMiddleware
+- middleware.audit_logger.AuditLogMiddleware
+
+REST_FRAMEWORK configuration:
+{
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 50,
+    'DEFAULT_THROTTLE_CLASSES': [
+        'rest_framework.throttling.AnonRateThrottle',
+        'rest_framework.throttling.UserRateThrottle'
+    ],
+    'DEFAULT_THROTTLE_RATES': {
+        'anon': '100/hour',
+        'user': '1000/hour'
+    }
+}
+
+SIMPLE_JWT configuration:
+- ACCESS_TOKEN_LIFETIME: from .env
+- REFRESH_TOKEN_LIFETIME: from .env
+- ROTATE_REFRESH_TOKENS: True
+- BLACKLIST_AFTER_ROTATION: True
+
+CORS configuration:
+- CORS_ALLOWED_ORIGINS: from .env (list)
+- CORS_ALLOW_CREDENTIALS: True
+
+═══════════════════════════════════════════════════════════════
+📊 4. GENERATE core/models.py - HASH-CHAIN TRANSACTION MODEL
+═══════════════════════════════════════════════════════════════
+
+Create a Transaction model with these EXACT specifications:
+
+MODEL NAME: Transaction
+
+FIELDS:
+1. id: AutoField (primary key)
+2. beneficiary_id: CharField(max_length=50, unique=True, db_index=True)
+   - Government beneficiary unique identifier
+3. beneficiary_name: CharField(max_length=200)
+4. scheme_name: CharField(max_length=100)
+   - e.g., "PM-KISAN", "MGNREGA"
+5. amount: DecimalField(max_digits=12, decimal_places=2)
+6. transaction_type: CharField(max_length=20, choices=[('DISBURSAL', 'Disbursal'), ('REVERSAL', 'Reversal')])
+7. aadhaar_hash: CharField(max_length=64, db_index=True)
+   - SHA-256 hash of Aadhaar (never store plain Aadhaar)
+8. bank_account_hash: CharField(max_length=64)
+   - SHA-256 hash of bank account number
+9. risk_score: FloatField(default=0.0)
+   - AI-generated risk score (0.0 to 1.0)
+10. anomaly_flag: BooleanField(default=False)
+    - True if risk_score > ANOMALY_THRESHOLD
+11. status: CharField(max_length=20, choices=[('PENDING', 'Pending'), ('APPROVED', 'Approved'), ('REJECTED', 'Rejected'), ('FLAGGED', 'Flagged')], default='PENDING')
+12. created_at: DateTimeField(auto_now_add=True)
+13. updated_at: DateTimeField(auto_now=True)
+14. created_by: ForeignKey(User, on_delete=SET_NULL, null=True, related_name='transactions_created')
+
+HASH-CHAIN FIELDS (CRITICAL):
+15. ledger_hash: CharField(max_length=64, unique=True, editable=False, db_index=True)
+    - SHA-256 hash of current record
+16. previous_hash: CharField(max_length=64, default='0', editable=False)
+    - Hash of the previous transaction record
+17. block_height: PositiveIntegerField(editable=False, unique=True)
+    - Sequential block number in the chain
+18. blockchain_anchored: BooleanField(default=False)
+    - True when hash is pushed to Polygon
+19. blockchain_tx_hash: CharField(max_length=66, null=True, blank=True)
+    - Polygon transaction hash
+
+META OPTIONS:
+- ordering = ['-block_height']
+- indexes on: beneficiary_id, aadhaar_hash, ledger_hash, block_height
+- verbose_name = 'Transaction'
+- verbose_name_plural = 'Transactions'
+
+CRITICAL: Override the save() method with this EXACT logic:
+
+def save(self, *args, **kwargs):
+    from ai_service.risk_scorer import calculate_risk_score
+    import hashlib
+    import json
+    from django.db import transaction as db_transaction
+    
+    # Step 1: Calculate AI Risk Score BEFORE saving
+    if not self.pk:  # Only on creation
+        self.risk_score = calculate_risk_score(self)
+        
+        # Set anomaly flag based on threshold
+        from decouple import config
+        threshold = float(config('ANOMALY_THRESHOLD', default=0.65))
+        self.anomaly_flag = self.risk_score >= threshold
+        
+        # Auto-flag high-risk transactions
+        if self.anomaly_flag:
+            self.status = 'FLAGGED'
+    
+    # Step 2: Implement Hash-Chain Logic
+    with db_transaction.atomic():
+        if not self.pk:  # Only on creation
+            # Get the last transaction
+            last_transaction = Transaction.objects.select_for_update().order_by('-block_height').first()
+            
+            if last_transaction:
+                self.previous_hash = last_transaction.ledger_hash
+                self.block_height = last_transaction.block_height + 1
+            else:
+                # Genesis block
+                self.previous_hash = '0' * 64
+                self.block_height = 1
+            
+            # Temporarily save without ledger_hash to get primary key
+            self.ledger_hash = 'TEMP'
+            super().save(*args, **kwargs)
+            
+            # Calculate ledger_hash
+            hash_input = {
+                'id': self.id,
+                'beneficiary_id': self.beneficiary_id,
+                'amount': str(self.amount),
+                'aadhaar_hash': self.aadhaar_hash,
+                'scheme_name': self.scheme_name,
+                'timestamp': self.created_at.isoformat(),
+                'previous_hash': self.previous_hash,
+                'block_height': self.block_height
+            }
+            
+            hash_string = json.dumps(hash_input, sort_keys=True)
+            self.ledger_hash = hashlib.sha256(hash_string.encode()).hexdigest()
+            
+            # Update with final hash
+            Transaction.objects.filter(pk=self.pk).update(ledger_hash=self.ledger_hash)
+        else:
+            # Update existing record (non-hash fields only)
+            super().save(*args, **kwargs)
+
+METHODS TO ADD:
+
+def verify_chain_integrity(self):
+    """Verify this transaction's hash chain"""
+    import hashlib
+    import json
+    
+    hash_input = {
+        'id': self.id,
+        'beneficiary_id': self.beneficiary_id,
+        'amount': str(self.amount),
+        'aadhaar_hash': self.aadhaar_hash,
+        'scheme_name': self.scheme_name,
+        'timestamp': self.created_at.isoformat(),
+        'previous_hash': self.previous_hash,
+        'block_height': self.block_height
+    }
+    
+    calculated_hash = hashlib.sha256(
+        json.dumps(hash_input, sort_keys=True).encode()
+    ).hexdigest()
+    
+    return calculated_hash == self.ledger_hash
+
+@classmethod
+def verify_full_chain(cls):
+    """Verify integrity of entire chain"""
+    transactions = cls.objects.all().order_by('block_height')
+    
+    for i, tx in enumerate(transactions):
+        if not tx.verify_chain_integrity():
+            return False, f"Chain broken at block {tx.block_height}"
+        
+        if i > 0:
+            prev_tx = transactions[i-1]
+            if tx.previous_hash != prev_tx.ledger_hash:
+                return False, f"Hash mismatch at block {tx.block_height}"
+    
+    return True, "Chain integrity verified"
+
+def __str__(self):
+    return f"TX#{self.block_height} - {self.beneficiary_id} - ₹{self.amount}"
+
+═══════════════════════════════════════════════════════════════
+🔧 5. GENERATE core/serializers.py
+═══════════════════════════════════════════════════════════════
+
+Create these serializers:
+
+1. TransactionSerializer (for creation):
+   - Fields: beneficiary_id, beneficiary_name, scheme_name, amount, transaction_type, aadhaar_hash, bank_account_hash
+   - Exclude: ledger_hash, previous_hash, block_height, risk_score (auto-generated)
+   - Add validation:
+     * amount must be > 0
+     * aadhaar_hash must be exactly 64 characters (SHA-256)
+     * beneficiary_id must be unique
+   - read_only_fields: risk_score, anomaly_flag, status, created_at, ledger_hash
+
+2. TransactionDetailSerializer (for retrieval):
+   - All fields including hash-chain fields
+   - Add computed field: chain_verified (boolean, calls verify_chain_integrity())
+   - read_only: True for all hash fields
+
+3. TransactionAuditSerializer (for auditors):
+   - All fields + user information
+   - Include created_by details
+
+4. PublicTransactionSerializer (minimal public info):
+   - Only: block_height, scheme_name, amount, status, created_at, blockchain_anchored
+   - No PII (no beneficiary_id, names, hashes)
+
+Add custom validation method:
+def validate_aadhaar_hash(self, value):
+    """Ensure it's a valid SHA-256 hash"""
+    if len(value) != 64:
+        raise ValidationError("Invalid Aadhaar hash format")
+    try:
+        int(value, 16)
+    except ValueError:
+        raise ValidationError("Hash must be hexadecimal")
+    return value.lower()
+
+═══════════════════════════════════════════════════════════════
+🔐 6. GENERATE core/permissions.py
+═══════════════════════════════════════════════════════════════
+
+Create these custom permission classes:
+
+1. IsAdmin (BasePermission):
+   - has_permission: return request.user.is_staff or request.user.groups.filter(name='Admin').exists()
+
+2. IsAuditor (BasePermission):
+   - has_permission: return request.user.groups.filter(name__in=['Admin', 'Auditor']).exists()
+
+3. IsPublicReadOnly (BasePermission):
+   - has_permission: return request.method in SAFE_METHODS
+
+═══════════════════════════════════════════════════════════════
+📡 7. GENERATE core/views.py - RBAC API VIEWS
+═══════════════════════════════════════════════════════════════
+
+Create these ViewSets/Views:
+
+1. TransactionViewSet (ModelViewSet):
+   - queryset: Transaction.objects.all()
+   - Base permission: IsAuthenticated
+   
+   OVERRIDE get_serializer_class():
+   - If action == 'create': TransactionSerializer
+   - If action in ['retrieve', 'list']: TransactionDetailSerializer
+   - If user is auditor: TransactionAuditSerializer
+   
+   OVERRIDE get_permissions():
+   - 'create': [IsAdmin]
+   - 'update', 'partial_update', 'destroy': [IsAdmin]
+   - 'list', 'retrieve': [IsAuditor]
+   
+   ADD CUSTOM ACTIONS:
+   
+   @action(detail=False, methods=['get'], permission_classes=[IsAuditor])
+   def verify_chain(self, request):
+       """Verify full blockchain integrity"""
+       is_valid, message = Transaction.verify_full_chain()
+       return Response({
+           'valid': is_valid,
+           'message': message,
+           'total_blocks': Transaction.objects.count()
+       })
+   
+   @action(detail=True, methods=['get'], permission_classes=[IsAuditor])
+   def verify_block(self, request, pk=None):
+       """Verify single transaction integrity"""
+       transaction = self.get_object()
+       is_valid = transaction.verify_chain_integrity()
+       return Response({
+           'valid': is_valid,
+           'block_height': transaction.block_height,
+           'ledger_hash': transaction.ledger_hash
+       })
+   
+   @action(detail=False, methods=['get'], permission_classes=[IsAuditor])
+   def flagged_transactions(self, request):
+       """Get all flagged/high-risk transactions"""
+       flagged = Transaction.objects.filter(anomaly_flag=True)
+       serializer = self.get_serializer(flagged, many=True)
+       return Response(serializer.data)
+   
+   @action(detail=True, methods=['post'], permission_classes=[IsAdmin])
+   def approve(self, request, pk=None):
+       """Approve a flagged transaction"""
+       transaction = self.get_object()
+       transaction.status = 'APPROVED'
+       transaction.save()
+       return Response({'status': 'Transaction approved'})
+   
+   @action(detail=True, methods=['post'], permission_classes=[IsAdmin])
+   def reject(self, request, pk=None):
+       """Reject a flagged transaction"""
+       transaction = self.get_object()
+       transaction.status = 'REJECTED'
+       transaction.save()
+       return Response({'status': 'Transaction rejected'})
+
+2. PublicTransactionView (ListAPIView):
+   - permission_classes = [AllowAny]
+   - serializer_class = PublicTransactionSerializer
+   - queryset: Transaction.objects.filter(status='APPROVED')
+   - Add pagination
+
+3. ChainStatsView (APIView):
+   - permission_classes = [IsAuditor]
+   - GET method returns:
+     * total_transactions
+     * total_flagged
+     * total_approved
+     * total_rejected
+     * chain_head_hash (latest ledger_hash)
+     * last_blockchain_anchor (latest blockchain_tx_hash)
+     * total_amount_disbursed
+
+═══════════════════════════════════════════════════════════════
+🤖 8. GENERATE ai_service/anomaly_detector.py
+═══════════════════════════════════════════════════════════════
+
+Create Isolation Forest-based anomaly detector:
+
+from sklearn.ensemble import IsolationForest
+import numpy as np
+import pickle
+import os
+
+class AnomalyDetector:
+    def __init__(self):
+        self.model = None
+        self.model_path = 'ai_service/isolation_forest_model.pkl'
+        self.load_or_train()
+    
+    def load_or_train(self):
+        """Load existing model or train new one"""
+        if os.path.exists(self.model_path):
+            with open(self.model_path, 'rb') as f:
+                self.model = pickle.load(f)
+        else:
+            # Initialize with default parameters
+            self.model = IsolationForest(
+                contamination=0.1,
+                random_state=42,
+                n_estimators=100
+            )
+    
+    def extract_features(self, transaction_data):
+        """
+        Extract numerical features from transaction
+        
+        Expected transaction_data dict:
+        {
+            'amount': float,
+            'beneficiary_id': str,
+            'aadhaar_hash': str,
+            'bank_account_hash': str,
+            'scheme_name': str
+        }
+        
+        Returns: numpy array of features
+        """
+        features = []
+        
+        # Feature 1: Transaction amount
+        features.append(float(transaction_data.get('amount', 0)))
+        
+        # Feature 2: Hour of transaction (if timestamp available)
+        from datetime import datetime
+        hour = datetime.now().hour
+        features.append(hour)
+        
+        # Feature 3: Hash-based features (uniqueness indicators)
+        # Use first 8 chars of hash as numeric feature
+        aadhaar_hash = transaction_data.get('aadhaar_hash', '0')
+        features.append(int(aadhaar_hash[:8], 16) % 1000000)
+        
+        bank_hash = transaction_data.get('bank_account_hash', '0')
+        features.append(int(bank_hash[:8], 16) % 1000000)
+        
+        # Feature 4: Scheme encoding (simple hash)
+        scheme = transaction_data.get('scheme_name', '')
+        features.append(hash(scheme) % 1000)
+        
+        return np.array(features).reshape(1, -1)
+    
+    def predict_anomaly_score(self, transaction_data):
+        """
+        Returns anomaly score between 0 and 1
+        Higher score = higher risk
+        """
+        features = self.extract_features(transaction_data)
+        
+        # Get anomaly score (-1 for anomalies, 1 for normal)
+        score = self.model.score_samples(features)[0]
+        
+        # Convert to 0-1 scale (inverted so higher = riskier)
+        # Typical scores range from -0.5 to 0.5
+        normalized_score = max(0, min(1, (0.5 - score)))
+        
+        return normalized_score
+    
+    def train_on_historical_data(self, transactions_queryset):
+        """Train model on historical transactions"""
+        feature_matrix = []
+        
+        for tx in transactions_queryset:
+            tx_data = {
+                'amount': float(tx.amount),
+                'beneficiary_id': tx.beneficiary_id,
+                'aadhaar_hash': tx.aadhaar_hash,
+                'bank_account_hash': tx.bank_account_hash,
+                'scheme_name': tx.scheme_name
+            }
+            features = self.extract_features(tx_data).flatten()
+            feature_matrix.append(features)
+        
+        if feature_matrix:
+            X = np.array(feature_matrix)
+            self.model.fit(X)
+            
+            # Save trained model
+            with open(self.model_path, 'wb') as f:
+                pickle.dump(self.model, f)
+            
+            return True
+        return False
+
+# Singleton instance
+_detector = None
+
+def get_detector():
+    global _detector
+    if _detector is None:
+        _detector = AnomalyDetector()
+    return _detector
+
+═══════════════════════════════════════════════════════════════
+🎯 9. GENERATE ai_service/risk_scorer.py
+═══════════════════════════════════════════════════════════════
+
+from .anomaly_detector import get_detector
+from core.models import Transaction
+from django.db.models import Count
+
+def calculate_risk_score(transaction):
+    """
+    Calculate comprehensive risk score for a transaction
+    
+    Combines:
+    1. AI anomaly detection (60% weight)
+    2. Rule-based duplicate detection (30% weight)
+    3. Pattern-based heuristics (10% weight)
+    
+    Returns: float between 0.0 and 1.0
+    """
+    
+    risk_components = {}
+    
+    # Component 1: AI Anomaly Score (60%)
+    detector = get_detector()
+    transaction_data = {
+        'amount': float(transaction.amount),
+        'beneficiary_id': transaction.beneficiary_id,
+        'aadhaar_hash': transaction.aadhaar_hash,
+        'bank_account_hash': transaction.bank_account_hash,
+        'scheme_name': transaction.scheme_name
+    }
+    ai_score = detector.predict_anomaly_score(transaction_data)
+    risk_components['ai_anomaly'] = ai_score * 0.6
+    
+    # Component 2: Duplicate Detection (30%)
+    duplicate_score = 0.0
+    
+    # Check for duplicate Aadhaar
+    aadhaar_count = Transaction.objects.filter(
+        aadhaar_hash=transaction.aadhaar_hash,
+        scheme_name=transaction.scheme_name
+    ).count()
+    
+    if aadhaar_count > 0:
+        duplicate_score += 0.5
+    
+    # Check for duplicate beneficiary_id
+    beneficiary_count = Transaction.objects.filter(
+        beneficiary_id=transaction.beneficiary_id
+    ).exclude(
+        status='REJECTED'
+    ).count()
+    
+    if beneficiary_count > 0:
+        duplicate_score += 0.5
+    
+    risk_components['duplicate_detection'] = min(duplicate_score, 1.0) * 0.3
+    
+    # Component 3: Heuristics (10%)
+    heuristic_score = 0.0
+    
+    # Unusual amount (very high or very low)
+    amount = float(transaction.amount)
+    if amount > 100000:  # > 1 lakh
+        heuristic_score += 0.5
+    elif amount < 100:  # < 100 rupees
+        heuristic_score += 0.3
+    
+    # Weekend transactions (if timestamp available)
+    from datetime import datetime
+    if datetime.now().weekday() >= 5:  # Saturday or Sunday
+        heuristic_score += 0.2
+    
+    risk_components['heuristics'] = min(heuristic_score, 1.0) * 0.1
+    
+    # Total risk score
+    total_risk = sum(risk_components.values())
+    
+    return round(min(total_risk, 1.0), 4)
+
+def get_risk_explanation(transaction):
+    """Generate human-readable risk explanation"""
+    explanations = []
+    
+    if transaction.risk_score > 0.75:
+        explanations.append("CRITICAL: Very high risk detected")
+    elif transaction.risk_score > 0.65:
+        explanations.append("HIGH: Transaction flagged for review")
+    
+    # Check duplicates
+    if Transaction.objects.filter(aadhaar_hash=transaction.aadhaar_hash).count() > 1:
+        explanations.append("Duplicate Aadhaar detected in system")
+    
+    if Transaction.objects.filter(beneficiary_id=transaction.beneficiary_id).count() > 1:
+        explanations.append("Multiple transactions for same beneficiary")
+    
+    if float(transaction.amount) > 100000:
+        explanations.append("Unusually high transaction amount")
+    
+    return explanations if explanations else ["Transaction appears normal"]
+
+═══════════════════════════════════════════════════════════════
+⛓️ 10. GENERATE blockchain/polygon_anchor.py
+═══════════════════════════════════════════════════════════════
+
+from web3 import Web3
+from decouple import config
+import logging
+
+logger = logging.getLogger(__name__)
+
+class PolygonAnchor:
+    def __init__(self):
+        self.rpc_url = config('POLYGON_RPC_URL')
+        self.chain_id = int(config('POLYGON_CHAIN_ID', default=137))
+        self.private_key = config('ANCHOR_WALLET_PRIVATE_KEY')
+        
+        # Initialize Web3
+        self.w3 = Web3(Web3.HTTPProvider(self.rpc_url))
+        
+        if not self.w3.is_connected():
+            raise ConnectionError("Failed to connect to Polygon network")
+        
+        # Get account from private key
+        self.account = self.w3.eth.account.from_key(self.private_key)
+        self.address = self.account.address
+        
+        logger.info(f"Polygon Anchor initialized. Address: {self.address}")
+    
+    def anchor_hash(self, ledger_hash, block_height):
+        """
+        Anchor a hash to Polygon blockchain
+        
+        Args:
+            ledger_hash: The hash to anchor
+            block_height: Block height for reference
+        
+        Returns:
+            Transaction hash (str) or None on failure
+        """
+        try:
+            # Get nonce
+            nonce = self.w3.eth.get_transaction_count(self.address)
+            
+            # Prepare transaction
+            # We'll store the hash in transaction input data
+            data = f"TrustChain:Block#{block_height}:Hash#{ledger_hash}"
+            data_hex = '0x' + data.encode().hex()
+            
+            # Build transaction
+            transaction = {
+                'nonce': nonce,
+                'to': self.address,  # Send to self
+                'value': 0,
+                'gas': 100000,
+                'gasPrice': self.w3.eth.gas_price,
+                'data': data_hex,
+                'chainId': self.chain_id
+            }
+            
+            # Sign transaction
+            signed_txn = self.w3.eth.account.sign_transaction(
+                transaction, 
+                self.private_key
+            )
+            
+            # Send transaction
+            tx_hash = self.w3.eth.send_raw_transaction(signed_txn.rawTransaction)
+            
+            # Wait for receipt (with timeout)
+            receipt = self.w3.eth.wait_for_transaction_receipt(tx_hash, timeout=120)
+            
+            if receipt.status == 1:
+                tx_hash_hex = tx_hash.hex()
+                logger.info(f"Successfully anchored block {block_height} to Polygon: {tx_hash_hex}")
+                return tx_hash_hex
+            else:
+                logger.error(f"Transaction failed for block {block_height}")
+                return None
+                
+        except Exception as e:
+            logger.error(f"Error anchoring to blockchain: {str(e)}")
+            return None
+    
+    def verify_anchor(self, tx_hash):
+        """Verify that an anchored transaction exists on blockchain"""
+        try:
+            receipt = self.w3.eth.get_transaction_receipt(tx_hash)
+            return receipt.status == 1
+        except Exception as e:
+            logger.error(f"Error verifying anchor: {str(e)}")
+            return False
+    
+    def get_balance(self):
+        """Get wallet balance in MATIC"""
+        balance_wei = self.w3.eth.get_balance(self.address)
+        return self.w3.from_wei(balance_wei, 'ether')
+
+# Singleton instance
+_anchor = None
+
+def get_anchor():
+    global _anchor
+    if _anchor is None:
+        _anchor = PolygonAnchor()
+    return _anchor
+
+═══════════════════════════════════════════════════════════════
+📦 11. GENERATE blockchain/batch_processor.py
+═══════════════════════════════════════════════════════════════
+
+from .polygon_anchor import get_anchor
+from core.models import Transaction
+from django.db import transaction as db_transaction
+import logging
+
+logger = logging.getLogger(__name__)
+
+class BatchProcessor:
+    def __init__(self, batch_size=100):
+        self.batch_size = batch_size
+        self.anchor = get_anchor()
+    
+    def process_pending_anchors(self):
+        """
+        Process transactions that haven't been anchored yet
+        Anchors in batches by storing head hash
+        """
+        unanchored = Transaction.objects.filter(
+            blockchain_anchored=False
+        ).order_by('block_height')[:self.batch_size]
+        
+        if not unanchored.exists():
+            logger.info("No transactions pending blockchain anchoring")
+            return 0
+        
+        # Get the head (last) transaction of the batch
+        head_transaction = unanchored.last()
+        
+        logger.info(f"Anchoring batch of {unanchored.count()} transactions, head: block #{head_transaction.block_height}")
+        
+        # Anchor the head hash to blockchain
+        tx_hash = self.anchor.anchor_hash(
+            head_transaction.ledger_hash,
+            head_transaction.block_height
+        )
+        
+        if tx_hash:
+            # Mark all transactions in batch as anchored
+            with db_transaction.atomic():
+                for tx in unanchored:
+                    tx.blockchain_anchored = True
+                    tx.blockchain_tx_hash = tx_hash
+                    Transaction.objects.filter(pk=tx.pk).update(
+                        blockchain_anchored=True,
+                        blockchain_tx_hash=tx_hash
+                    )
+            
+            logger.info(f"Successfully anchored {unanchored.count()} transactions: {tx_hash}")
+            return unanchored.count()
+        else:
+            logger.error("Failed to anchor batch to blockchain")
+            return 0
+    
+    def verify_anchored_batch(self, blockchain_tx_hash):
+        """Verify a batch on blockchain"""
+        return self.anchor.verify_anchor(blockchain_tx_hash)
+
+def anchor_pending_transactions():
+    """Utility function to anchor pending transactions"""
+    processor = BatchProcessor()
+    return processor.process_pending_anchors()
+
+═══════════════════════════════════════════════════════════════
+🛡️ 12. GENERATE middleware/audit_logger.py
+═══════════════════════════════════════════════════════════════
+
+import logging
+import json
+from django.utils.deprecation import MiddlewareMixin
+
+logger = logging.getLogger('audit')
+
+class AuditLogMiddleware(MiddlewareMixin):
+    def process_request(self, request):
+        """Log all API requests"""
+        if request.path.startswith('/api/'):
+            user = request.user if request.user.is_authenticated else 'Anonymous'
+            
+            log_data = {
+                'user': str(user),
+                'method': request.method,
+                'path': request.path,
+                'ip': self.get_client_ip(request),
+                'user_agent': request.META.get('HTTP_USER_AGENT', '')
+            }
+            
+            logger.info(f"API_REQUEST: {json.dumps(log_data)}")
+    
+    def process_response(self, request, response):
+        """Log response status"""
+        if request.path.startswith('/api/'):
+            logger.info(f"API_RESPONSE: {request.path} - Status: {response.status_code}")
+        return response
+    
+    def get_client_ip(self, request):
+        """Extract client IP"""
+        x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+        if x_forwarded_for:
+            ip = x_forwarded_for.split(',')[0]
+        else:
+            ip = request.META.get('REMOTE_ADDR')
+        return ip
+
+═══════════════════════════════════════════════════════════════
+🚦 13. GENERATE middleware/rate_limiter.py
+═══════════════════════════════════════════════════════════════
+
+from django.core.cache import cache
+from django.http import JsonResponse
+from django.utils.deprecation import MiddlewareMixin
+import time
+
+class RateLimitMiddleware(MiddlewareMixin):
+    def process_request(self, request):
+        """
+        Rate limit API requests by IP
+        Default: 1000 requests per hour
+        """
+        if not request.path.startswith('/api/'):
+            return None
+        
+        # Get client IP
+        ip = self.get_client_ip(request)
+        
+        # Create cache key
+        cache_key = f'rate_limit:{ip}'
+        
+        # Get current request count
+        request_count = cache.get(cache_key, 0)
+        
+        # Rate limit: 1000 per hour
+        limit = 1000
+        window = 3600  # 1 hour in seconds
+        
+        if request_count >= limit:
+            return JsonResponse({
+                'error': 'Rate limit exceeded',
+                'detail': f'Maximum {limit} requests per hour allowed'
+            }, status=429)
+        
+        # Increment counter
+        if request_count == 0:
+            cache.set(cache_key, 1, window)
+        else:
+            cache.incr(cache_key)
+        
+        return None
+    
+    def get_client_ip(self, request):
+        x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
+        if x_forwarded_for:
+            ip = x_forwarded_for.split(',')[0]
+        else:
+            ip = request.META.get('REMOTE_ADDR')
+        return ip
+
+═══════════════════════════════════════════════════════════════
+🔗 14. GENERATE trustchain_project/urls.py
+═══════════════════════════════════════════════════════════════
+
+from django.contrib import admin
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+    TokenVerifyView
+)
+from core.views import (
+    TransactionViewSet,
+    PublicTransactionView,
+    ChainStatsView
+)
+
+# Router for ViewSets
+router = DefaultRouter()
+router.register(r'transactions', TransactionViewSet, basename='transaction')
+
+urlpatterns = [
+    # Admin
+    path('admin/', admin.site.urls),
+    
+    # JWT Authentication
+    path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('api/token/verify/', TokenVerifyView.as_view(), name='token_verify'),
+    
+    # API Routes
+    path('api/', include(router.urls)),
+    path('api/public/transactions/', PublicTransactionView.as_view(), name='public-transactions'),
+    path('api/stats/', ChainStatsView.as_view(), name='chain-stats'),
+    
+    # Blockchain anchor endpoint (for manual trigger)
+    path('api/blockchain/anchor/', include('blockchain.urls')),
+]
+
+═══════════════════════════════════════════════════════════════
+⚙️ 15. GENERATE blockchain/urls.py
+═══════════════════════════════════════════════════════════════
+
+from django.urls import path
+from .views import AnchorView, AnchorStatusView
+
+urlpatterns = [
+    path('trigger/', AnchorView.as_view(), name='trigger-anchor'),
+    path('status/', AnchorStatusView.as_view(), name='anchor-status'),
+]
+
+═══════════════════════════════════════════════════════════════
+📡 16. GENERATE blockchain/views.py
+═══════════════════════════════════════════════════════════════
+
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework.permissions import IsAdminUser
+from .batch_processor import anchor_pending_transactions
+from .polygon_anchor import get_anchor
+from core.models import Transaction
+
+class AnchorView(APIView):
+    permission_classes = [IsAdminUser]
+    
+    def post(self, request):
+        """Manually trigger blockchain anchoring"""
+        count = anchor_pending_transactions()
+        return Response({
+            'success': count > 0,
+            'transactions_anchored': count,
+            'message': f'Anchored {count} transactions to Polygon'
+        })
+
+class AnchorStatusView(APIView):
+    permission_classes = [IsAdminUser]
+    
+    def get(self, request):
+        """Get blockchain anchor status"""
+        total = Transaction.objects.count()
+        anchored = Transaction.objects.filter(blockchain_anchored=True).count()
+        pending = total - anchored
+        
+        anchor = get_anchor()
+        balance = float(anchor.get_balance())
+        
+        return Response({
+            'total_transactions': total,
+            'anchored': anchored,
+            'pending': pending,
+            'wallet_address': anchor.address,
+            'wallet_balance_matic': balance,
+            'network': 'Polygon' if anchor.chain_id == 137 else 'Polygon Mumbai Testnet'
+        })
+
+═══════════════════════════════════════════════════════════════
+👥 17. GENERATE core/management/commands/setup_roles.py
+═══════════════════════════════════════════════════════════════
+
+from django.core.management.base import BaseCommand
+from django.contrib.auth.models import Group, Permission, User
+from django.contrib.contenttypes.models import ContentType
+from core.models import Transaction
+
+class Command(BaseCommand):
+    help = 'Set up user roles and permissions'
+    
+    def handle(self, *args, **kwargs):
+        # Create groups
+        admin_group, _ = Group.objects.get_or_create(name='Admin')
+        auditor_group, _ = Group.objects.get_or_create(name='Auditor')
+        
+        # Get Transaction content type
+        content_type = ContentType.objects.get_for_model(Transaction)
+        
+        # Admin permissions (all)
+        admin_permissions = Permission.objects.filter(content_type=content_type)
+        admin_group.permissions.set(admin_permissions)
+        
+        # Auditor permissions (view only)
+        view_permission = Permission.objects.get(
+            codename='view_transaction',
+            content_type=content_type
+        )
+        auditor_group.permissions.set([view_permission])
+        
+        self.stdout.write(self.style.SUCCESS('Successfully created roles'))
+        
+        # Create sample users
+        if not User.objects.filter(username='admin').exists():
+            admin_user = User.objects.create_superuser(
+                username='admin',
+                email='admin@trustchain.gov',
+                password='admin123'
+            )
+            admin_user.groups.add(admin_group)
+            self.stdout.write(self.style.SUCCESS('Created admin user: admin/admin123'))
+        
+        if not User.objects.filter(username='auditor').exists():
+            auditor_user = User.objects.create_user(
+                username='auditor',
+                email='auditor@trustchain.gov',
+                password='auditor123'
+            )
+            auditor_user.groups.add(auditor_group)
+            self.stdout.write(self.style.SUCCESS('Created auditor user: auditor/auditor123'))
+
+═══════════════════════════════════════════════════════════════
+📝 18. GENERATE core/admin.py
+═══════════════════════════════════════════════════════════════
+
+from django.contrib import admin
+from .models import Transaction
+
+@admin.register(Transaction)
+class TransactionAdmin(admin.ModelAdmin):
+    list_display = [
+        'block_height',
+        'beneficiary_id',
+        'scheme_name',
+        'amount',
+        'status',
+        'risk_score',
+        'anomaly_flag',
+        'blockchain_anchored',
+        'created_at'
+    ]
+    
+    list_filter = [
+        'status',
+        'anomaly_flag',
+        'blockchain_anchored',
+        'scheme_name',
+        'created_at'
+    ]
+    
+    search_fields = [
+        'beneficiary_id',
+        'beneficiary_name',
+        'ledger_hash',
+        'blockchain_tx_hash'
+    ]
+    
+    readonly_fields = [
+        'ledger_hash',
+        'previous_hash',
+        'block_height',
+        'risk_score',
+        'anomaly_flag',
+        'created_at',
+        'updated_at',
+        'blockchain_tx_hash'
+    ]
+    
+    fieldsets = (
+        ('Beneficiary Information', {
+            'fields': ('beneficiary_id', 'beneficiary_name', 'aadhaar_hash', 'bank_account_hash')
+        }),
+        ('Transaction Details', {
+            'fields': ('scheme_name', 'amount', 'transaction_type', 'status')
+        }),
+        ('Risk Assessment', {
+            'fields': ('risk_score', 'anomaly_flag'),
+            'classes': ('collapse',)
+        }),
+        ('Hash Chain', {
+            'fields': ('block_height', 'ledger_hash', 'previous_hash'),
+            'classes': ('collapse',)
+        }),
+        ('Blockchain', {
+            'fields': ('blockchain_anchored', 'blockchain_tx_hash'),
+            'classes': ('collapse',)
+        }),
+        ('Metadata', {
+            'fields': ('created_at', 'updated_at', 'created_by')
+        }),
+    )
+    
+    def has_delete_permission(self, request, obj=None):
+        # Prevent deletion to maintain chain integrity
+        return False
+
+═══════════════════════════════════════════════════════════════
+📚 19. GENERATE README.md
+═══════════════════════════════════════════════════════════════
+
+# TrustChain - Intelligence-Driven Governance Platform
+
+## 🎯 Overview
+TrustChain is a production-ready Django REST API for securing government fund disbursements using:
+- **Hash-Chain Ledger**: Tamper-proof PostgreSQL database
+- **AI Anomaly Detection**: Isolation Forest ML model
+- **Blockchain Anchoring**: Polygon network integration
+- **RBAC**: Role-based access control (Admin, Auditor, Public)
+
+## 🚀 Quick Start
+
+### 1. Install Dependencies
+```bash
+pip install -r requirements.txt
+2. Configure Environment
+Bash
+
+cp .env.example .env
+# Edit .env with your settings
+3. Database Setup
+Bash
+
+python manage.py makemigrations
+python manage.py migrate
+python manage.py setup_roles
+4. Create Superuser
+Bash
+
+python manage.py createsuperuser
+5. Run Server
+Bash
+
+python manage.py runserver
+📡 API Endpoints
+Authentication
+POST /api/token/ - Get JWT token
+POST /api/token/refresh/ - Refresh token
+Transactions (Admin only)
+POST /api/transactions/ - Create transaction
+GET /api/transactions/ - List all transactions
+GET /api/transactions/{id}/ - Get transaction details
+POST /api/transactions/{id}/approve/ - Approve flagged transaction
+POST /api/transactions/{id}/reject/ - Reject transaction
+Verification (Auditor)
+GET /api/transactions/verify_chain/ - Verify full chain integrity
+GET /api/transactions/{id}/verify_block/ - Verify single transaction
+GET /api/transactions/flagged_transactions/ - Get flagged transactions
+Public
+GET /api/public/transactions/ - Public transaction list (approved only)
+GET /api/stats/ - Chain statistics
+Blockchain
+POST /api/blockchain/anchor/trigger/ - Manually trigger anchoring (Admin)
+GET /api/blockchain/anchor/status/ - Anchor status
+🔐 Security Features
+JWT authentication
+CORS protection
+Rate limiting (1000 req/hour)
+Audit logging
+Hash-chain integrity
+Blockchain immutability
+🤖 AI Model Training
+Bash
+
+python manage.py shell
+>>> from core.models import Transaction
+>>> from ai_service.anomaly_detector import get_detector
+>>> detector = get_detector()
+>>> detector.train_on_historical_data(Transaction.objects.all())
+⛓️ Blockchain Anchoring
+Automatic batch anchoring every 100 transactions.
+Manual trigger:
+
+Bash
+
+curl -X POST http://localhost:8000/api/blockchain/anchor/trigger/ \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"
+👥 Default Users
+Admin: admin / admin123
+Auditor: auditor / auditor123
+📊 Tech Stack
+Django 4.2 + DRF
+PostgreSQL
+Scikit-learn (Isolation Forest)
+Web3.py (Polygon)
+JWT Authentication
+🛡️ License
+Government Use - EPOCH '26
+
+═══════════════════════════════════════════════════════════════
+🧪 20. GENERATE tests/test_models.py
+═══════════════════════════════════════════════════════════════
+
+from django.test import TestCase
+from core.models import Transaction
+from django.contrib.auth.models import User
+import hashlib
+
+class TransactionModelTest(TestCase):
+def setUp(self):
+self.user = User.objects.create_user(username='testuser', password='12345')
+
+text
+
+def test_transaction_creation(self):
+    """Test basic transaction creation"""
+    tx = Transaction.objects.create(
+        beneficiary_id='BEN123',
+        beneficiary_name='Test User',
+        scheme_name='PM-KISAN',
+        amount=2000.00,
+        transaction_type='DISBURSAL',
+        aadhaar_hash=hashlib.sha256(b'123456789012').hexdigest(),
+        bank_account_hash=hashlib.sha256(b'1234567890').hexdigest(),
+        created_by=self.user
+    )
+    
+    self.assertEqual(tx.block_height, 1)
+    self.assertIsNotNone(tx.ledger_hash)
+    self.assertEqual(len(tx.ledger_hash), 64)
+    self.assertTrue(0 <= tx.risk_score <= 1)
+
+def test_hash_chain_integrity(self):
+    """Test hash chain linking"""
+    tx1 = Transaction.objects.create(
+        beneficiary_id='BEN001',
+        beneficiary_name='User 1',
+        scheme_name='PM-KISAN',
+        amount=2000.00,
+        transaction_type='DISBURSAL',
+        aadhaar_hash=hashlib.sha256(b'111111111111').hexdigest(),
+        bank_account_hash=hashlib.sha256(b'1111111111').hexdigest(),
+        created_by=self.user
+    )
+    
+    tx2 = Transaction.objects.create(
+        beneficiary_id='BEN002',
+        beneficiary_name='User 2',
+        scheme_name='PM-KISAN',
+        amount=3000.00,
+        transaction_type='DISBURSAL',
+        aadhaar_hash=hashlib.sha256(b'222222222222').hexdigest(),
+        bank_account_hash=hashlib.sha256(b'2222222222').hexdigest(),
+        created_by=self.user
+    )
+    
+    self.assertEqual(tx2.previous_hash, tx1.ledger_hash)
+    self.assertEqual(tx2.block_height, tx1.block_height + 1)
+
+def test_chain_verification(self):
+    """Test chain integrity verification"""
+    for i in range(5):
+        Transaction.objects.create(
+            beneficiary_id=f'BEN{i:03d}',
+            beneficiary_name=f'User {i}',
+            scheme_name='PM-KISAN',
+            amount=2000.00 + i * 100,
+            transaction_type='DISBURSAL',
+            aadhaar_hash=hashlib.sha256(f'{i}11111111111'.encode()).hexdigest(),
+            bank_account_hash=hashlib.sha256(f'{i}1111111111'.encode()).hexdigest(),
+            created_by=self.user
+        )
+    
+    is_valid, message = Transaction.verify_full_chain()
+    self.assertTrue(is_valid)
+
+def test_duplicate_detection(self):
+    """Test that duplicates are flagged"""
+    aadhaar = hashlib.sha256(b'999999999999').hexdigest()
+    
+    tx1 = Transaction.objects.create(
+        beneficiary_id='BEN999',
+        beneficiary_name='Duplicate User',
+        scheme_name='PM-KISAN',
+        amount=2000.00,
+        transaction_type='DISBURSAL',
+        aadhaar_hash=aadhaar,
+        bank_account_hash=hashlib.sha256(b'9999999999').hexdigest(),
+        created_by=self.user
+    )
+    
+    # Create duplicate
+    tx2 = Transaction.objects.create(
+        beneficiary_id='BEN998',
+        beneficiary_name='Another User',
+        scheme_name='PM-KISAN',
+        amount=2000.00,
+        transaction_type='DISBURSAL',
+        aadhaar_hash=aadhaar,  # Same Aadhaar
+        bank_account_hash=hashlib.sha256(b'8888888888').hexdigest(),
+        created_by=self.user
+    )
+    
+    # Second transaction should have higher risk
+    self.assertGreater(tx2.risk_score, tx1.risk_score)
+═══════════════════════════════════════════════════════════════
+✅ FINAL CHECKLIST
+═══════════════════════════════════════════════════════════════
+
+Generate the complete codebase with:
+
+✓ Full Django project structure
+✓ Hash-chain transaction model with auto-save logic
+✓ AI anomaly detection with Isolation Forest
+✓ Polygon blockchain anchoring via web3.py
+✓ JWT authentication
+✓ Role-based access control (Admin, Auditor, Public)
+✓ CORS and rate limiting middleware
+✓ Comprehensive API endpoints
+✓ Admin interface
+✓ Management commands for setup
+✓ Unit tests
+✓ Complete requirements.txt
+✓ Production-ready settings
+✓ Documentation
+
+═══════════════════════════════════════════════════════════════
+🎯 EXECUTION INSTRUCTIONS
+═══════════════════════════════════════════════════════════════
+
+Create the exact directory structure shown above
+Generate each file with the complete code provided
+Ensure all imports are correct
+Make migrations folder with init.py
+Create empty init.py in all packages
+Set up .env from .env.example
+After generation, run:
+python manage.py makemigrations
+python manage.py migrate
+python manage.py setup_roles
+python manage.py runserver
+This is a PRODUCTION-READY codebase. Generate it completely, ensure zero syntax errors, and all logic is fully implemented.
+
+CRITICAL: The save() method in models.py MUST implement the hash-chain logic exactly as specified. This is the core security feature.
