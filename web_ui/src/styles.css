@@ -203,6 +203,30 @@ html.dark {
   position: absolute; border-radius: 50%; pointer-events: none; filter: blur(80px); opacity: 0.4;
 }
 
+/* ── Stat cards (Var B design) ── */
+.tc-stat-card {
+  border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--glass-bg);
+}
+.tc-stat-card-header {
+  padding: 11px 15px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.tc-stat-card-body { padding: 13px 15px; }
+.tc-stat-val {
+  font-size: 26px; font-weight: 800; color: var(--on-surface);
+  letter-spacing: -0.04em; line-height: 1;
+}
+.tc-stat-sub {
+  font-size: 10px; color: var(--on-surface-variant);
+  margin-top: 5px; opacity: 0.75;
+}
+.tc-stat-trend {
+  font-size: 10px; font-weight: 700;
+}
+
 /* ── Mobile specific ── */
 @media (max-width: 1023px) {
   #page-content { margin-left: 0 !important; }
