@@ -4,7 +4,7 @@ import { getUser } from '../main.js';
 
 export function render() {
   const user = getUser();
-  const name = user?.username || 'User';
+  const name = String(user?.username || 'User');
   const role = user?.role || (user?.groups?.[0]) || 'Viewer';
   const dark = isDark();
 

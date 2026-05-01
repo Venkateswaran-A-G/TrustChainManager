@@ -1,0 +1,316 @@
+[LaunchDarkly] LaunchDarkly client initialized
+Trust-Chain-Manager:1 [Intervention] Images loaded lazily and replaced with placeholders. Load events are deferred. See https://go.microsoft.com/fwlink/?linkid=2048113
+Trust-Chain-Manager:1 Banner not shown: beforeinstallpromptevent.preventDefault() called. The page must call beforeinstallpromptevent.prompt() to show the banner.
+ Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.google.com') does not match the recipient window's origin ('https://replit.com').
+rJ @ www.googletagmanager.com/gtag/js?id=AW-11411994397:720
+ Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://www.youtube.com') does not match the recipient window's origin ('https://replit.com').
+rJ @ www.googletagmanager.com/gtag/js?id=AW-11411994397:720
+ Failed to execute 'postMessage' on 'DOMWindow': The target origin provided ('https://m.youtube.com') does not match the recipient window's origin ('https://replit.com').
+rJ @ www.googletagmanager.com/gtag/js?id=AW-11411994397:720
+ Haven't heard from the server in a while, resetting connection...
+(anonymous) @ 167sccb45wzf2.js:21
+gravatar.com/avatar/7391980a62497e22001f1a007f4e3ab5a16025937eb7884107292d25e429f624?d=404:1  Failed to load resource: the server responded with a status of 404 ()
+ [OrgSwitcher] splitLink routing "preConnect" → org, selectedOrgId=none
+ [OrgSwitcher] org link headers: {"hasAuth":true,"hasCookie":false,"hasOrgHeader":false,"orgId":"none"}
+ createNativeOauthConnect [object Object]
+ Opening OAuth popup window [object Object]
+ adding message event listener
+2 Haven't heard from the server in a while, resetting connection...
+(anonymous) @ 167sccb45wzf2.js:21
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Afetch%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=bcd93e3e-fd25-4b9c-879c-96941f2208e3:1  Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED
+/data/repls/f6bb6431-2a7c-4325-b958-3742477a1ed5/get_connection_metadata:1  Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED
+059efycqszhhx.js:2 WebSocket connection to 'wss://eval.picard.platform.replit.com/wsv2/v2.public.Q2dZSWs5alN6d1lTQmdpeTlOTFBCaUlHY0dsallYSmtNQUE2Z1FJS0pHWTJZbUkyTkRNeExUSmhOMk10TkRNeU5TMWlPVFU0TFRNM05ESTBOemRoTVdWa05SSURibWw0R2hoeVpYQnNhWFF0Y21Wd2JDMW1hV3hsY3kxd2FXTmhjbVFpRTFSeWRYTjBMVU5vWVdsdUxVMWhibUZuWlhJcUQxWmxibXRoZEdWemQyRnlZVzVCUjBKVUNobHlaWEJzYVhRdGNtVndiQzFpYkc5amEzTXRjR2xqWVhKa0VoZHlaWEJzYVhRdGNtVndiQzF0WlhSaExYQnBZMkZ5WkJvZWNtVndiR2wwTFcxaGNtZGhjbWx1WlMxaWJHOWphM010Y0dsallYSmtTZ2NJOUpDcEJCQUJVQUI0QUlJQkZXTnZibTVsWTNSdmNuTXVjbVZ3YkdsMExtTnZiWW9CR0FvUVJFOWZVMFZEVlZKSlZGbGZVME5CVGhJRWRISjFaVklsQ0FFUWdJQ0FnQ0FaQUFBQUFBQUFFRUFoQUFBQUFBQUFFRUFvZ0lDQWdNZ0JNQUk0QUdBQWFoWUk5SkNwQkJJUFZtVnVhMkYwWlhOM1lYSmhia0ZIZ2dFQ01nQ2FBUW9LQ0RBdU1DNDFOekU0b0FFQoVDxdG01DCUqYi5H_QrweU0FGoPqpSjXAymELlBVNy2wy4AdChT_19VODGATiPZD4Tmi8-666PuLABhETNdTgk.Q2dad2NtOWtPak1pQ25KbGNHeHBkQzVqYjIwPQ' failed: Error in connection establishment: net::ERR_NETWORK_IO_SUSPENDED
+connect @ 059efycqszhhx.js:2
+0u91_k1o2arw2.js:2 WebSocket connection to 'wss://production-chort.replit.com/api/river' failed: Error in connection establishment: net::ERR_NETWORK_IO_SUSPENDED
+(anonymous) @ 0u91_k1o2arw2.js:2
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Axhr%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=31237091-495c-499a-b4dc-862aae9ec022:1  Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED
+0lx__.8p-fln..js:2 WebSocket connection to 'wss://production-taskman.replit.com/api/river' failed: Error in connection establishment: net::ERR_NETWORK_IO_SUSPENDED
+(anonymous) @ 0lx__.8p-fln..js:2
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Afetch%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=5904849f-4f30-4fd3-b28a-dbb7831abdab:1  Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Axhr%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=d69fb6da-3b92-4b73-a328-dcd7450c23c1:1  Failed to load resource: net::ERR_NETWORK_IO_SUSPENDED
+ Haven't heard from the server in a while, resetting connection...
+(anonymous) @ 167sccb45wzf2.js:21
+graphql:1  Failed to load resource: net::ERR_CONNECTION_CLOSED
+005qn5-ycdc2y.js:2 Uncaught (in promise) ApolloError: Failed to fetch
+    at new r (005qn5-ycdc2y.js:2:10157)
+    at Object.error (0yoc1kfxdloye.js:2:58768)
+    at p (0tqheys7p_vbj.js:2:10128)
+    at m (0tqheys7p_vbj.js:2:10610)
+    at t.error (0tqheys7p_vbj.js:2:11163)
+    at Object.error (0yoc1kfxdloye.js:2:30005)
+    at p (0tqheys7p_vbj.js:2:10128)
+    at m (0tqheys7p_vbj.js:2:10610)
+    at t.error (0tqheys7p_vbj.js:2:11163)
+    at 0yoc1kfxdloye.js:2:30287
+    at Array.forEach (<anonymous>)
+    at n (0yoc1kfxdloye.js:2:30256)
+    at Object.error (0yoc1kfxdloye.js:2:31081)
+    at p (0tqheys7p_vbj.js:2:10128)
+    at m (0tqheys7p_vbj.js:2:10610)
+    at t.error (0tqheys7p_vbj.js:2:11163)
+    at p (0tqheys7p_vbj.js:2:10128)
+    at m (0tqheys7p_vbj.js:2:10610)
+    at t.error (0tqheys7p_vbj.js:2:11163)
+    at p (0tqheys7p_vbj.js:2:10128)
+    at m (0tqheys7p_vbj.js:2:10610)
+    at t.error (0tqheys7p_vbj.js:2:11163)
+    at r.<anonymous> (0drveo6tfdpx8.js:2:26744)
+    at Object.next (005qn5-ycdc2y.js:2:2225)
+    at a (005qn5-ycdc2y.js:2:721)
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+8Error while parsing the 'sandbox' attribute: 'allow-downloads-without-user-activation' is an invalid sandbox flag.
+ Unrecognized feature: 'ambient-light-sensor'.
+C @ 0i8wy8tbht2ow.js:2
+ Unrecognized feature: 'battery'.
+C @ 0i8wy8tbht2ow.js:2
+ Unrecognized feature: 'execution-while-not-rendered'.
+C @ 0i8wy8tbht2ow.js:2
+ Unrecognized feature: 'execution-while-out-of-viewport'.
+C @ 0i8wy8tbht2ow.js:2
+ Unrecognized feature: 'layout-animations'.
+C @ 0i8wy8tbht2ow.js:2
+ Unrecognized feature: 'legacy-image-formats'.
+C @ 0i8wy8tbht2ow.js:2
+ Unrecognized feature: 'navigation-override'.
+C @ 0i8wy8tbht2ow.js:2
+ Unrecognized feature: 'oversized-images'.
+C @ 0i8wy8tbht2ow.js:2
+ Unrecognized feature: 'publickey-credentials'.
+C @ 0i8wy8tbht2ow.js:2
+ Unrecognized feature: 'speaker-selection'.
+C @ 0i8wy8tbht2ow.js:2
+ Unrecognized feature: 'unoptimized-images'.
+C @ 0i8wy8tbht2ow.js:2
+ Unrecognized feature: 'unsized-media'.
+C @ 0i8wy8tbht2ow.js:2
+ Unrecognized feature: 'pointer-lock'.
+C @ 0i8wy8tbht2ow.js:2
+ Allow attribute will take precedence over 'allowfullscreen'.
+C @ 0i8wy8tbht2ow.js:2
+ Allow attribute will take precedence over 'allowpaymentrequest'.
+C @ 0i8wy8tbht2ow.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+graphql:1  Failed to load resource: the server responded with a status of 502 ()
+27 Haven't heard from the server in a while, resetting connection...
+(anonymous) @ 167sccb45wzf2.js:21
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+ Haven't heard from the server in a while, resetting connection...
+(anonymous) @ 167sccb45wzf2.js:21
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+ Haven't heard from the server in a while, resetting connection...
+(anonymous) @ 167sccb45wzf2.js:21
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+2 Haven't heard from the server in a while, resetting connection...
+(anonymous) @ 167sccb45wzf2.js:21
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+ Haven't heard from the server in a while, resetting connection...
+(anonymous) @ 167sccb45wzf2.js:21
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+ task queue exceeded allotted deadline by 62ms
+(anonymous) @ 167sccb45wzf2.js:21
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+ Haven't heard from the server in a while, resetting connection...
+(anonymous) @ 167sccb45wzf2.js:21
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+ Haven't heard from the server in a while, resetting connection...
+(anonymous) @ 167sccb45wzf2.js:21
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+04d8l..qnq7ld.js:2 WebSocket is already in CLOSING or CLOSED state.
+send @ 04d8l..qnq7ld.js:2
+059efycqszhhx.js:2 WebSocket connection to 'wss://eval.picard.platform.replit.com/wsv2/v2.public.Q2dZSXpwM1R6d1lTQmdqdHVkUFBCaUlHY0dsallYSmtNQUE2Z1FJS0pHWTJZbUkyTkRNeExUSmhOMk10TkRNeU5TMWlPVFU0TFRNM05ESTBOemRoTVdWa05SSURibWw0R2hoeVpYQnNhWFF0Y21Wd2JDMW1hV3hsY3kxd2FXTmhjbVFpRTFSeWRYTjBMVU5vWVdsdUxVMWhibUZuWlhJcUQxWmxibXRoZEdWemQyRnlZVzVCUjBKVUNobHlaWEJzYVhRdGNtVndiQzFpYkc5amEzTXRjR2xqWVhKa0VoZHlaWEJzYVhRdGNtVndiQzF0WlhSaExYQnBZMkZ5WkJvZWNtVndiR2wwTFcxaGNtZGhjbWx1WlMxaWJHOWphM010Y0dsallYSmtTZ2NJOUpDcEJCQUJVQUI0QUlJQkZXTnZibTVsWTNSdmNuTXVjbVZ3YkdsMExtTnZiWW9CR0FvUVJFOWZVMFZEVlZKSlZGbGZVME5CVGhJRWRISjFaVklsQ0FFUWdJQ0FnQ0FaQUFBQUFBQUFFRUFoQUFBQUFBQUFFRUFvZ0lDQWdNZ0JNQUk0QUdBQWFoWUk5SkNwQkJJUFZtVnVhMkYwWlhOM1lYSmhia0ZIZ2dFQ01nQ2FBUW9LQ0RBdU1DNDFOekU0b0FFQl75P9GXD7fOlZt-NPCW8eR7x6mQ-ecALWpazhGqjiaKQtpOo7e5uBIR_NTfnvQT4BuwKwSmp-318A0PI9UW7Q4.Q2dad2NtOWtPak1pQ25KbGNHeHBkQzVqYjIwPQ' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+connect @ 059efycqszhhx.js:2
+62b35a865152ab14c5942820:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+62b35a865152ab14c5942820:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+059efycqszhhx.js:2 WebSocket connection to 'wss://eval.picard.platform.replit.com/wsv2/v2.public.Q2dZSXpwM1R6d1lTQmdqdHVkUFBCaUlHY0dsallYSmtNQUE2Z1FJS0pHWTJZbUkyTkRNeExUSmhOMk10TkRNeU5TMWlPVFU0TFRNM05ESTBOemRoTVdWa05SSURibWw0R2hoeVpYQnNhWFF0Y21Wd2JDMW1hV3hsY3kxd2FXTmhjbVFpRTFSeWRYTjBMVU5vWVdsdUxVMWhibUZuWlhJcUQxWmxibXRoZEdWemQyRnlZVzVCUjBKVUNobHlaWEJzYVhRdGNtVndiQzFpYkc5amEzTXRjR2xqWVhKa0VoZHlaWEJzYVhRdGNtVndiQzF0WlhSaExYQnBZMkZ5WkJvZWNtVndiR2wwTFcxaGNtZGhjbWx1WlMxaWJHOWphM010Y0dsallYSmtTZ2NJOUpDcEJCQUJVQUI0QUlJQkZXTnZibTVsWTNSdmNuTXVjbVZ3YkdsMExtTnZiWW9CR0FvUVJFOWZVMFZEVlZKSlZGbGZVME5CVGhJRWRISjFaVklsQ0FFUWdJQ0FnQ0FaQUFBQUFBQUFFRUFoQUFBQUFBQUFFRUFvZ0lDQWdNZ0JNQUk0QUdBQWFoWUk5SkNwQkJJUFZtVnVhMkYwWlhOM1lYSmhia0ZIZ2dFQ01nQ2FBUW9LQ0RBdU1DNDFOekU0b0FFQl75P9GXD7fOlZt-NPCW8eR7x6mQ-ecALWpazhGqjiaKQtpOo7e5uBIR_NTfnvQT4BuwKwSmp-318A0PI9UW7Q4.Q2dad2NtOWtPak1pQ25KbGNHeHBkQzVqYjIwPQ' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+connect @ 059efycqszhhx.js:2
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Afetch%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=1b18f1b4-5ae9-4f69-a740-a26e2dc6eb68:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+62b35a865152ab14c5942820:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Axhr%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=c0eb834a-ec8e-4647-93b8-84ac83b31cd4:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+62b35a865152ab14c5942820:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+059efycqszhhx.js:2 WebSocket connection to 'wss://eval.picard.platform.replit.com/wsv2/v2.public.Q2dZSXpwM1R6d1lTQmdqdHVkUFBCaUlHY0dsallYSmtNQUE2Z1FJS0pHWTJZbUkyTkRNeExUSmhOMk10TkRNeU5TMWlPVFU0TFRNM05ESTBOemRoTVdWa05SSURibWw0R2hoeVpYQnNhWFF0Y21Wd2JDMW1hV3hsY3kxd2FXTmhjbVFpRTFSeWRYTjBMVU5vWVdsdUxVMWhibUZuWlhJcUQxWmxibXRoZEdWemQyRnlZVzVCUjBKVUNobHlaWEJzYVhRdGNtVndiQzFpYkc5amEzTXRjR2xqWVhKa0VoZHlaWEJzYVhRdGNtVndiQzF0WlhSaExYQnBZMkZ5WkJvZWNtVndiR2wwTFcxaGNtZGhjbWx1WlMxaWJHOWphM010Y0dsallYSmtTZ2NJOUpDcEJCQUJVQUI0QUlJQkZXTnZibTVsWTNSdmNuTXVjbVZ3YkdsMExtTnZiWW9CR0FvUVJFOWZVMFZEVlZKSlZGbGZVME5CVGhJRWRISjFaVklsQ0FFUWdJQ0FnQ0FaQUFBQUFBQUFFRUFoQUFBQUFBQUFFRUFvZ0lDQWdNZ0JNQUk0QUdBQWFoWUk5SkNwQkJJUFZtVnVhMkYwWlhOM1lYSmhia0ZIZ2dFQ01nQ2FBUW9LQ0RBdU1DNDFOekU0b0FFQl75P9GXD7fOlZt-NPCW8eR7x6mQ-ecALWpazhGqjiaKQtpOo7e5uBIR_NTfnvQT4BuwKwSmp-318A0PI9UW7Q4.Q2dad2NtOWtPak1pQ25KbGNHeHBkQzVqYjIwPQ' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+connect @ 059efycqszhhx.js:2
+62b35a865152ab14c5942820:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+62b35a865152ab14c5942820:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+0lx__.8p-fln..js:2 WebSocket connection to 'wss://production-taskman.replit.com/api/river' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 0lx__.8p-fln..js:2
+0lx__.8p-fln..js:2 WebSocket connection to 'wss://production-taskman.replit.com/api/river' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 0lx__.8p-fln..js:2
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Afetch%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=09f36201-82c3-4957-a3a0-1c737919c310:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Axhr%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=fa496968-f402-4127-a503-e0e81284d377:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+0u91_k1o2arw2.js:2 WebSocket connection to 'wss://production-chort.replit.com/api/river' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 0u91_k1o2arw2.js:2
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Afetch%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=e54bbdbb-20a0-4f1b-b4fa-501149c2a4e3:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Axhr%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=b0a824fc-99c0-4982-b2fe-4a1726613b0b:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+ WebSocket connection to 'wss://replit.com/graphql_subscriptions' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 0drveo6tfdpx8.js:2
+/data/repls/f6bb6431-2a7c-4325-b958-3742477a1ed5/get_connection_metadata:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+0u91_k1o2arw2.js:2 WebSocket connection to 'wss://production-chort.replit.com/api/river' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 0u91_k1o2arw2.js:2
+0lx__.8p-fln..js:2 WebSocket connection to 'wss://production-taskman.replit.com/api/river' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 0lx__.8p-fln..js:2
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Afetch%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=4b6713ef-9a8b-434b-aed9-44b6333fd173:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Axhr%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=33752645-4c44-49e8-b3df-b749e3ed2928:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+/data/repls/f6bb6431-2a7c-4325-b958-3742477a1ed5/get_connection_metadata:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+0u91_k1o2arw2.js:2 WebSocket connection to 'wss://production-chort.replit.com/api/river' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 0u91_k1o2arw2.js:2
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Afetch%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=9a496320-dd86-469d-834f-9866beb4263a:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Axhr%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=0ec7fc56-21d5-4459-8afe-afacc1c25c18:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+10.hv6cti2gy5.js:2 WebSocket connection to 'wss://production-chort.replit.com/api/river-chat' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 10.hv6cti2gy5.js:2
+/data/repls/f6bb6431-2a7c-4325-b958-3742477a1ed5/get_connection_metadata:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Afetch%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=91f1928d-4bfe-440b-ab12-af6d0a68ad69:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+10.hv6cti2gy5.js:2 WebSocket connection to 'wss://production-chort.replit.com/api/river-chat' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 10.hv6cti2gy5.js:2
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Axhr%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=28d5b221-c94a-4620-837c-0208a9f2c699:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+0lx__.8p-fln..js:2 WebSocket connection to 'wss://production-taskman.replit.com/api/river' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 0lx__.8p-fln..js:2
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Afetch%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=b6b2221f-05dc-4c45-ab1a-9e35d2bffdc7:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+0u91_k1o2arw2.js:2 WebSocket connection to 'wss://production-chort.replit.com/api/river' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 0u91_k1o2arw2.js:2
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Axhr%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=36a8a5dd-9169-44aa-aca9-26d67feaf47d:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+10.hv6cti2gy5.js:2 WebSocket connection to 'wss://production-chort.replit.com/api/river-chat' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 10.hv6cti2gy5.js:2
+ WebSocket connection to 'wss://replit.com/graphql_subscriptions' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 0drveo6tfdpx8.js:2
+0lx__.8p-fln..js:2 WebSocket connection to 'wss://production-taskman.replit.com/api/river' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 0lx__.8p-fln..js:2
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Afetch%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=3b139527-4bfb-4c66-87cc-3010280788dc:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Axhr%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=e005d319-a583-46e6-b4d9-dd1f2cc9af53:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+/data/repls/f6bb6431-2a7c-4325-b958-3742477a1ed5/get_connection_metadata:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+0u91_k1o2arw2.js:2 WebSocket connection to 'wss://production-chort.replit.com/api/river' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 0u91_k1o2arw2.js:2
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Afetch%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=b972b221-b859-4093-a9c6-4037907990a7:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+10.hv6cti2gy5.js:2 WebSocket connection to 'wss://production-chort.replit.com/api/river-chat' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 10.hv6cti2gy5.js:2
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Axhr%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=87c6e388-b1d6-45b7-a572-d2333ee6f2f2:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+059efycqszhhx.js:2 WebSocket connection to 'wss://eval.picard.platform.replit.com/wsv2/v2.public.Q2dZSXpwM1R6d1lTQmdqdHVkUFBCaUlHY0dsallYSmtNQUE2Z1FJS0pHWTJZbUkyTkRNeExUSmhOMk10TkRNeU5TMWlPVFU0TFRNM05ESTBOemRoTVdWa05SSURibWw0R2hoeVpYQnNhWFF0Y21Wd2JDMW1hV3hsY3kxd2FXTmhjbVFpRTFSeWRYTjBMVU5vWVdsdUxVMWhibUZuWlhJcUQxWmxibXRoZEdWemQyRnlZVzVCUjBKVUNobHlaWEJzYVhRdGNtVndiQzFpYkc5amEzTXRjR2xqWVhKa0VoZHlaWEJzYVhRdGNtVndiQzF0WlhSaExYQnBZMkZ5WkJvZWNtVndiR2wwTFcxaGNtZGhjbWx1WlMxaWJHOWphM010Y0dsallYSmtTZ2NJOUpDcEJCQUJVQUI0QUlJQkZXTnZibTVsWTNSdmNuTXVjbVZ3YkdsMExtTnZiWW9CR0FvUVJFOWZVMFZEVlZKSlZGbGZVME5CVGhJRWRISjFaVklsQ0FFUWdJQ0FnQ0FaQUFBQUFBQUFFRUFoQUFBQUFBQUFFRUFvZ0lDQWdNZ0JNQUk0QUdBQWFoWUk5SkNwQkJJUFZtVnVhMkYwWlhOM1lYSmhia0ZIZ2dFQ01nQ2FBUW9LQ0RBdU1DNDFOekU0b0FFQl75P9GXD7fOlZt-NPCW8eR7x6mQ-ecALWpazhGqjiaKQtpOo7e5uBIR_NTfnvQT4BuwKwSmp-318A0PI9UW7Q4.Q2dad2NtOWtPak1pQ25KbGNHeHBkQzVqYjIwPQ' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+connect @ 059efycqszhhx.js:2
+events.launchdarkly.com/events/bulk/62b35a865152ab14c5942820:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+events.launchdarkly.com/events/bulk/62b35a865152ab14c5942820:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+0lx__.8p-fln..js:2 WebSocket connection to 'wss://production-taskman.replit.com/api/river' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 0lx__.8p-fln..js:2
+/data/repls/f6bb6431-2a7c-4325-b958-3742477a1ed5/get_connection_metadata:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Afetch%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=80312d1e-63dc-4eb7-a72a-903269a3b7c2:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Axhr%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=26ec08d1-8cd6-4918-b631-0a9ff471200d:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+ WebSocket connection to 'wss://replit.com/graphql_subscriptions' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 0drveo6tfdpx8.js:2
+0u91_k1o2arw2.js:2 WebSocket connection to 'wss://production-chort.replit.com/api/river' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 0u91_k1o2arw2.js:2
+10.hv6cti2gy5.js:2 WebSocket connection to 'wss://production-chort.replit.com/api/river-chat' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 10.hv6cti2gy5.js:2
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Afetch%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=a44a8a90-7f73-4309-8ac2-e20206b3455c:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Axhr%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=05d8e39d-27df-4c28-a8cf-6e49cbb3ee54:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+0lx__.8p-fln..js:2 WebSocket connection to 'wss://production-taskman.replit.com/api/river' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 0lx__.8p-fln..js:2
+/data/repls/f6bb6431-2a7c-4325-b958-3742477a1ed5/get_connection_metadata:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+0u91_k1o2arw2.js:2 WebSocket connection to 'wss://production-chort.replit.com/api/river' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 0u91_k1o2arw2.js:2
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Afetch%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=67df433e-c40f-400f-aba1-52a724db30e7:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+logs.browser-intake-us5-datadoghq.com/api/v2/logs?ddsource=browser&ddtags=sdk_version%3A4.46.0%2Capi%3Axhr%2Cenv%3Aproduction%2Cservice%3Awebsite%2Cversion%3Ac6ba337b&dd-api-key=pub31a5047a3a4692afb84a423db984dc57&dd-evp-origin-version=4.46.0&dd-evp-origin=browser&dd-request-id=135c1859-b437-4127-b1ac-aaf0ae378b59:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+10.hv6cti2gy5.js:2 WebSocket connection to 'wss://production-chort.replit.com/api/river-chat' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 10.hv6cti2gy5.js:2
+ WebSocket connection to 'wss://replit.com/graphql_subscriptions' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+(anonymous) @ 0drveo6tfdpx8.js:2
+059efycqszhhx.js:2 WebSocket connection to 'wss://eval.picard.platform.replit.com/wsv2/v2.public.Q2dZSXpwM1R6d1lTQmdqdHVkUFBCaUlHY0dsallYSmtNQUE2Z1FJS0pHWTJZbUkyTkRNeExUSmhOMk10TkRNeU5TMWlPVFU0TFRNM05ESTBOemRoTVdWa05SSURibWw0R2hoeVpYQnNhWFF0Y21Wd2JDMW1hV3hsY3kxd2FXTmhjbVFpRTFSeWRYTjBMVU5vWVdsdUxVMWhibUZuWlhJcUQxWmxibXRoZEdWemQyRnlZVzVCUjBKVUNobHlaWEJzYVhRdGNtVndiQzFpYkc5amEzTXRjR2xqWVhKa0VoZHlaWEJzYVhRdGNtVndiQzF0WlhSaExYQnBZMkZ5WkJvZWNtVndiR2wwTFcxaGNtZGhjbWx1WlMxaWJHOWphM010Y0dsallYSmtTZ2NJOUpDcEJCQUJVQUI0QUlJQkZXTnZibTVsWTNSdmNuTXVjbVZ3YkdsMExtTnZiWW9CR0FvUVJFOWZVMFZEVlZKSlZGbGZVME5CVGhJRWRISjFaVklsQ0FFUWdJQ0FnQ0FaQUFBQUFBQUFFRUFoQUFBQUFBQUFFRUFvZ0lDQWdNZ0JNQUk0QUdBQWFoWUk5SkNwQkJJUFZtVnVhMkYwWlhOM1lYSmhia0ZIZ2dFQ01nQ2FBUW9LQ0RBdU1DNDFOekU0b0FFQl75P9GXD7fOlZt-NPCW8eR7x6mQ-ecALWpazhGqjiaKQtpOo7e5uBIR_NTfnvQT4BuwKwSmp-318A0PI9UW7Q4.Q2dad2NtOWtPak1pQ25KbGNHeHBkQzVqYjIwPQ' failed: Error in connection establishment: net::ERR_NAME_NOT_RESOLVED
+connect @ 059efycqszhhx.js:2
+events.launchdarkly.com/events/bulk/62b35a865152ab14c5942820:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+events.launchdarkly.com/events/bulk/62b35a865152ab14c5942820:1  Failed to load resource: net::ERR_NAME_NOT_RESOLVED
+workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'ambient-light-sensor'.
+f6bb6431-2a7c-4325-b958-3742477a1ed5-00-1nlo7n6g0iv0m.picard.replit.dev:3000/__replco/workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'ambient-light-sensor'.
+workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'battery'.
+f6bb6431-2a7c-4325-b958-3742477a1ed5-00-1nlo7n6g0iv0m.picard.replit.dev:3000/__replco/workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'battery'.
+workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'execution-while-not-rendered'.
+f6bb6431-2a7c-4325-b958-3742477a1ed5-00-1nlo7n6g0iv0m.picard.replit.dev:3000/__replco/workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'execution-while-not-rendered'.
+workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'execution-while-out-of-viewport'.
+f6bb6431-2a7c-4325-b958-3742477a1ed5-00-1nlo7n6g0iv0m.picard.replit.dev:3000/__replco/workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'execution-while-out-of-viewport'.
+workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'layout-animations'.
+f6bb6431-2a7c-4325-b958-3742477a1ed5-00-1nlo7n6g0iv0m.picard.replit.dev:3000/__replco/workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'layout-animations'.
+workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'legacy-image-formats'.
+f6bb6431-2a7c-4325-b958-3742477a1ed5-00-1nlo7n6g0iv0m.picard.replit.dev:3000/__replco/workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'legacy-image-formats'.
+workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'navigation-override'.
+f6bb6431-2a7c-4325-b958-3742477a1ed5-00-1nlo7n6g0iv0m.picard.replit.dev:3000/__replco/workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'navigation-override'.
+workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'oversized-images'.
+f6bb6431-2a7c-4325-b958-3742477a1ed5-00-1nlo7n6g0iv0m.picard.replit.dev:3000/__replco/workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'oversized-images'.
+workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'publickey-credentials'.
+f6bb6431-2a7c-4325-b958-3742477a1ed5-00-1nlo7n6g0iv0m.picard.replit.dev:3000/__replco/workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'publickey-credentials'.
+workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'speaker-selection'.
+f6bb6431-2a7c-4325-b958-3742477a1ed5-00-1nlo7n6g0iv0m.picard.replit.dev:3000/__replco/workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'speaker-selection'.
+workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'unoptimized-images'.
+f6bb6431-2a7c-4325-b958-3742477a1ed5-00-1nlo7n6g0iv0m.picard.replit.dev:3000/__replco/workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'unoptimized-images'.
+workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'unsized-media'.
+f6bb6431-2a7c-4325-b958-3742477a1ed5-00-1nlo7n6g0iv0m.picard.replit.dev:3000/__replco/workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Unrecognized feature: 'unsized-media'.
+workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Allow attribute will take precedence over 'allowfullscreen'.
+f6bb6431-2a7c-4325-b958-3742477a1ed5-00-1nlo7n6g0iv0m.picard.replit.dev:3000/__replco/workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Allow attribute will take precedence over 'allowfullscreen'.
+workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Allow attribute will take precedence over 'allowpaymentrequest'.
+f6bb6431-2a7c-4325-b958-3742477a1ed5-00-1nlo7n6g0iv0m.picard.replit.dev:3000/__replco/workspace_iframe.html?initialPath=%2F&id=default-trustchain-web-ui:32 Allow attribute will take precedence over 'allowpaymentrequest'.
+injected.js:37 cdn.tailwindcss.com should not be used in production. To use Tailwind CSS in production, install it as a PostCSS plugin or use the Tailwind CLI: https://tailwindcss.com/docs/installation
+(anonymous) @ injected.js:37
+2injected.js:37 SyntaxError: The requested module '/src/utils.js' does not provide an export named 'modal' (at ledger.js:2:57)
+(anonymous) @ injected.js:37
+2injected.js:37 TypeError: name.toLowerCase is not a function
+    at Module.render (settings.js:32:56)
+    at navigate (main.js?t=1777651501181:167:29)
+(anonymous) @ injected.js:37
+injected.js:37 TypeError: name.toLowerCase is not a function
+    at Module.render (settings.js:32:56)
+    at navigate (main.js:167:29)
+(anonymous) @ injected.js:37
+
+injected.js:37 cdn.tailwindcss.com should not be used in production. To use Tailwind CSS in production, install it as a PostCSS plugin or use the Tailwind CLI: https://tailwindcss.com/docs/installation
+(anonymous) @ injected.js:37
+(anonymous) @ ?plugins=forms,container-queries:64
+(anonymous) @ ?plugins=forms,container-queries:64

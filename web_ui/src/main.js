@@ -30,19 +30,29 @@ function loadUser() {
   if (!t) return;
   try {
     const p = decodeJwt(t);
-    currentUser = { username: p.username || p.user_id || 'User', role: p.role || 'viewer', groups: p.groups || [] };
+    currentUser = { username: String(p.username || p.user_id || 'User'), role: p.role || 'viewer', groups: p.groups || [] };
   } catch {}
 }
 
 // ── Boot ──
 applyTheme();
 
-if (isLoggedIn()) {
-  loadUser();
-  showApp();
-} else {
-  showLogin();
+async function boot() {
+  if (isLoggedIn()) {
+    loadUser();
+    // Hydrate user info from server so username/role are accurate
+    try {
+      const t = localStorage.getItem('tc_jwt');
+      const me = await fetch('/api/me/', { headers: { Authorization: `Bearer ${t}` } })
+        .then(r => r.ok ? r.json() : null);
+      if (me) currentUser = { ...currentUser, ...me, username: String(me.username || currentUser.username) };
+    } catch {}
+    showApp();
+  } else {
+    showLogin();
+  }
 }
+boot();
 
 // ── Login ──
 function showLogin() {
