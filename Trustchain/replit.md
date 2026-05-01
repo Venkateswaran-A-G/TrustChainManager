@@ -59,17 +59,11 @@ trustchain/
 cd trustchain
 python manage.py makemigrations
 python manage.py migrate
-python manage.py setup_roles     # creates Admin/Auditor groups + default users
+python manage.py setup_roles     # creates Admin/Auditor groups and permissions (no default users)
+python manage.py createsuperuser # create an admin user with a strong password
 python manage.py runserver 0.0.0.0:8000
 python manage.py test tests      # run all 11 tests
 ```
-
-### Default Users (after setup_roles)
-
-| Username | Password | Role |
-|----------|----------|------|
-| admin | admin123 | Admin (superuser) |
-| auditor | auditor123 | Auditor |
 
 ### API Endpoints (running on port 8000)
 

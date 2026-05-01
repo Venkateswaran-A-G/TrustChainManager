@@ -1,5 +1,5 @@
 from django.core.management.base import BaseCommand
-from django.contrib.auth.models import Group, Permission, User
+from django.contrib.auth.models import Group, Permission
 from django.contrib.contenttypes.models import ContentType
 from core.models import Transaction
 
@@ -23,21 +23,9 @@ class Command(BaseCommand):
         auditor_group.permissions.set([view_permission])
 
         self.stdout.write(self.style.SUCCESS('Successfully created roles: Admin, Auditor'))
-
-        if not User.objects.filter(username='admin').exists():
-            admin_user = User.objects.create_superuser(
-                username='admin',
-                email='admin@trustchain.gov',
-                password='admin123',
+        self.stdout.write(
+            self.style.WARNING(
+                'No default users were created. Create accounts manually using '
+                '"python manage.py createsuperuser" and assign them to the appropriate groups.'
             )
-            admin_user.groups.add(admin_group)
-            self.stdout.write(self.style.SUCCESS('Created admin user: admin / admin123'))
-
-        if not User.objects.filter(username='auditor').exists():
-            auditor_user = User.objects.create_user(
-                username='auditor',
-                email='auditor@trustchain.gov',
-                password='auditor123',
-            )
-            auditor_user.groups.add(auditor_group)
-            self.stdout.write(self.style.SUCCESS('Created auditor user: auditor / auditor123'))
+        )

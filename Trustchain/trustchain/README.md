@@ -27,7 +27,10 @@ cp .env.example .env
 python manage.py makemigrations
 python manage.py migrate
 python manage.py setup_roles
+python manage.py createsuperuser
 ```
+
+> **Note:** `setup_roles` only creates the Admin and Auditor permission groups — it does **not** create any user accounts. Use `createsuperuser` to create an admin account with a strong, unique password, then assign the user to the appropriate group via the Django admin.
 
 ### 4. Run Server
 ```bash
@@ -79,17 +82,6 @@ python manage.py runserver 0.0.0.0:8000
 - Comprehensive audit logging
 - Hash-chain integrity verification
 - Blockchain immutability via Polygon
-
-## Default Users
-
-After running `python manage.py setup_roles`:
-
-| Username | Password | Role |
-|----------|----------|------|
-| admin | admin123 | Admin (superuser) |
-| auditor | auditor123 | Auditor |
-
-> **Change passwords immediately in production!**
 
 ## AI Model Training
 
