@@ -6,7 +6,7 @@ from rest_framework_simplejwt.views import (
     TokenRefreshView,
     TokenVerifyView,
 )
-from core.views import TransactionViewSet, PublicTransactionView, ChainStatsView, DisburseView
+from core.views import TransactionViewSet, PublicTransactionView, ChainStatsView, DisburseView, MeView
 
 router = DefaultRouter()
 router.register(r'transactions', TransactionViewSet, basename='transaction')
@@ -18,6 +18,9 @@ urlpatterns = [
     path('api/token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('api/token/verify/', TokenVerifyView.as_view(), name='token_verify'),
+
+    # User profile
+    path('api/me/', MeView.as_view(), name='me'),
 
     # Core API routes
     path('api/', include(router.urls)),

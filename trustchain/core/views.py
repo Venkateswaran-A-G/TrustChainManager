@@ -16,6 +16,24 @@ from .serializers import (
 )
 
 
+class MeView(APIView):
+    """Return current authenticated user's profile and roles."""
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        user = request.user
+        groups = list(user.groups.values_list('name', flat=True))
+        role = 'admin' if (user.is_staff or 'Admin' in groups) else ('auditor' if 'Auditor' in groups else 'viewer')
+        return Response({
+            'id': user.id,
+            'username': user.username,
+            'email': user.email,
+            'groups': groups,
+            'role': role,
+            'is_staff': user.is_staff,
+        })
+
+
 class TransactionViewSet(viewsets.ModelViewSet):
     queryset = Transaction.objects.all()
 

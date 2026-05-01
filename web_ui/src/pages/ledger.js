@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { fmt, fmtTime, riskColor, skeleton, pageHeader, modal, closeModal } from '../utils.js';
+import { fmt, fmtTime, riskColor, skeleton, pageHeader, closeModal } from '../utils.js';
 
 let allTx = [];
 let currentFilter = 'ALL';
