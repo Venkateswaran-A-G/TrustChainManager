@@ -86,8 +86,38 @@ python manage.py test tests      # run all 11 tests
 - `POST /api/blockchain/anchor/trigger/` — manual Polygon anchor (Admin)
 - `GET /api/blockchain/anchor/status/` — anchor status
 
-### Workflow
+### Workflows
 
-- **TrustChain API** — `cd trustchain && python manage.py runserver 0.0.0.0:8000`
+- **TrustChain API** — `cd trustchain && python manage.py runserver 0.0.0.0:8000` (port 8000)
+- **TrustChain Web UI** — `cd web_ui && npm run dev` (port 3000, proxies /api → port 8000)
+
+## TrustChain Web UI (`web_ui/`)
+
+Complete multi-page SPA built with Vite + vanilla JS, faithful to Stitch-designed pages.
+
+### Frontend Stack
+- **Build**: Vite 5 (dev server + HMR)
+- **Styling**: Tailwind CSS CDN + custom CSS variables for dark/light theming
+- **Icons**: Material Symbols Outlined
+- **Fonts**: Manrope (Google Fonts)
+- **Auth**: JWT stored in localStorage (`tc_jwt`)
+- **Routing**: Hash-based client-side routing (#home, #ledger, #audit, #admin, #settings)
+
+### Pages
+| Page | Hash | Description |
+|------|------|-------------|
+| Overview | `#home` | Stats cards, fund distribution chart, recent transactions, chain status |
+| Ledger Explorer | `#ledger` | Full transaction table with search/filter, clickable rows with AI explain |
+| Risk Audit | `#audit` | Flagged transactions, chain integrity banner, AI risk breakdown |
+| Admin Portal | `#admin` | New disbursement form, approval queue, network topology |
+| Settings | `#settings` | Dark/light toggle, notifications, profile, JWT copy |
+
+### Theme System
+- Default: **Dark mode** (peach/rose primary `#FFB7C5`, mint secondary `#4de082`, navy background)
+- Toggle in topbar or Settings page switches between dark/light
+- CSS variables in `src/styles.css` define both palettes; `html.dark` activates dark vars
+
+### API Proxy
+Vite dev server proxies `/api/*` → `http://localhost:8000` (Django). No CORS config needed.
 
 See `pnpm-workspace` skill for Node.js workspace structure, TypeScript setup, and package details.

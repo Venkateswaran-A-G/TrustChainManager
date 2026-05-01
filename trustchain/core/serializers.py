@@ -85,11 +85,13 @@ class PublicTransactionSerializer(serializers.ModelSerializer):
 
 
 class DisburseSerializer(serializers.ModelSerializer):
-    """Serializer for the 3D visualization — returns all fields needed for the frontend."""
+    """Serializer for the frontend dashboard — returns all fields needed for display."""
     class Meta:
         model = Transaction
         fields = [
             'id',
+            'beneficiary_id',
+            'beneficiary_name',
             'block_height',
             'scheme_name',
             'amount',
