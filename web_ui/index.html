@@ -87,9 +87,9 @@
         <span class="text-xl font-black tracking-tight text-[#FFB7C5] drop-shadow-[0_0_10px_rgba(255,183,197,0.4)]">TrustChain</span>
         <span class="hidden sm:block text-xs tc-text-muted font-semibold tracking-widest uppercase">Node v2.4.0</span>
       </div>
-      <div class="hidden md:flex items-center gap-1 tc-surface-high rounded-full p-1 border tc-border">
-        <input id="global-search" type="text" placeholder="Search blocks, schemes…" class="bg-transparent text-sm tc-text outline-none px-3 py-1 w-52" />
-        <span class="material-symbols-outlined text-[18px] tc-text-muted pr-2">search</span>
+      <div class="global-search-wrap hidden md:flex items-center gap-2" style="background:var(--surface-container);border-radius:10px;padding:5px 12px 5px 10px;transition:box-shadow 0.2s;">
+        <span class="material-symbols-outlined tc-text-muted" style="font-size:17px;flex-shrink:0">search</span>
+        <input id="global-search" type="text" placeholder="Search blocks, schemes…" class="bg-transparent text-sm tc-text outline-none w-52" style="border:none;font-family:inherit;letter-spacing:0.01em;" />
       </div>
       <div class="flex items-center gap-3">
         <button id="theme-toggle" class="tc-text-muted hover:text-[#FFB7C5] transition-colors" title="Toggle theme">
