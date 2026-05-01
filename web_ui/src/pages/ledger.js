@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { fmt, fmtTime, riskColor, skeleton, pageHeader, closeModal } from '../utils.js';
+import { fmt, fmtTime, riskColor, skeleton, pageHeader, closeModal, escapeHtml } from '../utils.js';
 
 let allTx = [];
 let currentFilter = 'ALL';
@@ -161,9 +161,9 @@ function render_table() {
   document.getElementById('ledger-body').innerHTML = slice.map((t,i) => `
     <tr class="cursor-pointer" onclick="window._openTx(${t.id})">
       <td class="font-mono text-xs tc-text-muted">${t.block_height ?? i+1}</td>
-      <td class="font-medium tc-text">${t.beneficiary_name || '—'}</td>
-      <td class="tc-text-muted text-xs">${t.scheme_name || '—'}</td>
-      <td class="text-xs tc-text-muted">${t.transaction_type || '—'}</td>
+      <td class="font-medium tc-text">${escapeHtml(t.beneficiary_name) || '—'}</td>
+      <td class="tc-text-muted text-xs">${escapeHtml(t.scheme_name) || '—'}</td>
+      <td class="text-xs tc-text-muted">${escapeHtml(t.transaction_type) || '—'}</td>
       <td class="font-mono font-bold" style="color:#FFB7C5">₹${Number(t.amount).toLocaleString('en-IN')}</td>
       <td>
         <div class="flex items-center gap-2">
@@ -171,7 +171,7 @@ function render_table() {
           <span class="text-[10px]" style="color:${riskColor(t.risk_score)}">${Math.round(t.risk_score*100)}%</span>
         </div>
       </td>
-      <td><span class="badge badge-${(t.status||'pending').toLowerCase()}">${t.status||'PENDING'}</span></td>
+      <td><span class="badge badge-${escapeHtml((t.status||'pending').toLowerCase())}">${escapeHtml(t.status) || 'PENDING'}</span></td>
       <td class="text-right text-xs tc-text-muted whitespace-nowrap">${fmtTime(t.created_at)}</td>
       <td><span class="material-symbols-outlined text-[16px] tc-text-muted">chevron_right</span></td>
     </tr>`).join('');
@@ -198,10 +198,10 @@ function txDetailHTML(tx, ex) {
     <div class="space-y-6">
       <div class="flex items-start justify-between gap-4">
         <div>
-          <h2 class="text-xl font-black tc-text">${tx.beneficiary_name}</h2>
-          <p class="text-sm tc-text-muted mt-0.5">${tx.scheme_name} · ${tx.transaction_type}</p>
+          <h2 class="text-xl font-black tc-text">${escapeHtml(tx.beneficiary_name)}</h2>
+          <p class="text-sm tc-text-muted mt-0.5">${escapeHtml(tx.scheme_name)} · ${escapeHtml(tx.transaction_type)}</p>
         </div>
-        <span class="badge badge-${(tx.status||'pending').toLowerCase()} text-sm">${tx.status}</span>
+        <span class="badge badge-${escapeHtml((tx.status||'pending').toLowerCase())} text-sm">${escapeHtml(tx.status)}</span>
       </div>
       <div class="grid grid-cols-2 gap-3 text-sm">
         ${[
@@ -213,7 +213,7 @@ function txDetailHTML(tx, ex) {
       </div>
       <div>
         <p class="text-[10px] uppercase tracking-widest tc-text-muted mb-2">Block Hash</p>
-        <code class="block text-xs p-3 rounded-lg tc-surface-high" style="color:#bec6e0;word-break:break-all">${tx.ledger_hash || '—'}</code>
+        <code class="block text-xs p-3 rounded-lg tc-surface-high" style="color:#bec6e0;word-break:break-all">${escapeHtml(tx.ledger_hash) || '—'}</code>
       </div>
       ${ex?.shap_factors || ex?.factors ? `
       <div>
@@ -221,7 +221,7 @@ function txDetailHTML(tx, ex) {
         <div class="space-y-2">
           ${(ex.shap_factors||ex.factors||[]).map(f => `
             <div>
-              <div class="flex justify-between text-xs mb-1"><span class="tc-text-muted">${f.feature||f.name}</span><span style="color:${riskColor(f.value||f.score/100)}">${Math.round((f.value||f.score/100)*100)}%</span></div>
+              <div class="flex justify-between text-xs mb-1"><span class="tc-text-muted">${escapeHtml(f.feature||f.name)}</span><span style="color:${riskColor(f.value||f.score/100)}">${Math.round((f.value||f.score/100)*100)}%</span></div>
               <div class="risk-bar-track"><div class="risk-bar-fill" style="width:${Math.round((f.value||f.score/100)*100)}%;background:${riskColor(f.value||f.score/100)}"></div></div>
             </div>`).join('')}
         </div>

@@ -1,3 +1,13 @@
+export function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#x27;');
+}
+
 export function fmt(n) {
   if (n === null || n === undefined || n === '—') return '—';
   return Number(n).toLocaleString('en-IN');

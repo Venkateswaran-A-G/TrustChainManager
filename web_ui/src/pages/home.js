@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { fmt, fmtTime, riskColor, skeleton, toast } from '../utils.js';
+import { fmt, fmtTime, riskColor, skeleton, toast, escapeHtml } from '../utils.js';
 
 // Stat card with colored header strip
 function statCard(icon, label, id, color, rgb) {
@@ -294,9 +294,10 @@ export async function init() {
       const formatted = amt >= 100000
         ? `₹${(amt / 100000).toFixed(1)}L`
         : amt >= 1000 ? `₹${(amt / 1000).toFixed(0)}K` : `₹${Math.round(amt)}`;
+      const safeName = escapeHtml(name);
       return `
       <div style="display:flex;align-items:center;gap:10px;">
-        <div style="width:68px;text-align:right;flex-shrink:0;font-size:10.5px;font-weight:600;color:var(--on-surface-variant);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${name}">${name}</div>
+        <div style="width:68px;text-align:right;flex-shrink:0;font-size:10.5px;font-weight:600;color:var(--on-surface-variant);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${safeName}">${safeName}</div>
         <div style="flex:1;height:18px;border-radius:4px;background:var(--surface-container-high);overflow:hidden;position:relative;">
           <div style="width:${pct}%;height:100%;background:linear-gradient(90deg,${clr} 0%,${clr}77 100%);border-radius:4px;box-shadow:0 0 6px ${clr}25;display:flex;align-items:center;padding-left:7px;transition:width 0.6s ease;">
             ${pct > 20 ? `<span style="font-size:9px;font-weight:700;color:rgba(0,0,0,0.45);white-space:nowrap">${pct}%</span>` : ''}
@@ -326,9 +327,9 @@ export async function init() {
     <tr onclick="window.navigate('ledger')" class="cursor-pointer" style="border-bottom:1px solid rgba(255,255,255,0.03);transition:background 0.1s;"
       onmouseover="this.style.background='var(--glass-bg)'" onmouseout="this.style.background='transparent'">
       <td style="padding:10px 14px;font-family:monospace;font-size:10.5px;color:var(--on-surface-variant)">${txId}</td>
-      <td style="padding:10px 14px;font-weight:600;font-size:12px" class="tc-text">${t.beneficiary_name || '—'}</td>
+      <td style="padding:10px 14px;font-weight:600;font-size:12px" class="tc-text">${escapeHtml(t.beneficiary_name) || '—'}</td>
       <td style="padding:10px 14px;">
-        <span style="font-size:10.5px;padding:2px 8px;border-radius:4px;background:var(--surface-container-high);color:var(--on-surface-variant)">${t.scheme_name || '—'}</span>
+        <span style="font-size:10.5px;padding:2px 8px;border-radius:4px;background:var(--surface-container-high);color:var(--on-surface-variant)">${escapeHtml(t.scheme_name) || '—'}</span>
       </td>
       <td style="padding:10px 14px;font-weight:700;font-size:12px;color:#FFB7C5">₹${Number(t.amount).toLocaleString('en-IN')}</td>
       <td style="padding:10px 14px;">
@@ -339,7 +340,7 @@ export async function init() {
           <span style="font-size:10px;font-weight:700;color:${rc}">${Math.round(t.risk_score * 100)}%</span>
         </div>
       </td>
-      <td style="padding:10px 14px;"><span class="badge badge-${badgeCls}">${t.status || 'PENDING'}</span></td>
+      <td style="padding:10px 14px;"><span class="badge badge-${badgeCls}">${escapeHtml(t.status) || 'PENDING'}</span></td>
       <td style="padding:10px 14px;text-align:right;font-size:10.5px;color:var(--on-surface-variant);white-space:nowrap">${fmtTime(t.created_at)}</td>
     </tr>`;
   }).join('');

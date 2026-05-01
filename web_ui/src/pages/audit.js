@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { fmt, fmtTime, riskColor, skeleton, pageHeader } from '../utils.js';
+import { fmt, fmtTime, riskColor, skeleton, pageHeader, escapeHtml } from '../utils.js';
 
 export function render() {
   return `
@@ -144,8 +144,8 @@ export async function init() {
   }
   document.getElementById('audit-body').innerHTML = txs.map(t => `
     <tr>
-      <td class="font-medium tc-text">${t.beneficiary_name || '—'}</td>
-      <td class="text-xs tc-text-muted">${t.scheme_name || '—'}</td>
+      <td class="font-medium tc-text">${escapeHtml(t.beneficiary_name) || '—'}</td>
+      <td class="text-xs tc-text-muted">${escapeHtml(t.scheme_name) || '—'}</td>
       <td class="font-mono font-bold" style="color:#FFB7C5">₹${Number(t.amount).toLocaleString('en-IN')}</td>
       <td>
         <div class="flex items-center gap-2">
@@ -176,11 +176,11 @@ export async function init() {
         <div class="space-y-2">
           ${(ex.shap_factors || ex.factors || []).map(f => `
             <div>
-              <div class="flex justify-between text-xs mb-1"><span class="tc-text-muted">${f.feature||f.name}</span><span style="color:${riskColor(f.value||f.score/100)}">${Math.round((f.value||f.score/100)*100)}%</span></div>
+              <div class="flex justify-between text-xs mb-1"><span class="tc-text-muted">${escapeHtml(f.feature||f.name)}</span><span style="color:${riskColor(f.value||f.score/100)}">${Math.round((f.value||f.score/100)*100)}%</span></div>
               <div class="risk-bar-track"><div class="risk-bar-fill" style="width:${Math.round((f.value||f.score/100)*100)}%;background:${riskColor(f.value||f.score/100)}"></div></div>
             </div>`).join('')}
         </div>
-        ${ex.explanation ? `<p class="text-xs tc-text-muted mt-4">${ex.explanation}</p>` : ''}`;
+        ${ex.explanation ? `<p class="text-xs tc-text-muted mt-4">${escapeHtml(ex.explanation)}</p>` : ''}`;
     } catch(e) {
       panel.innerHTML = `<p class="text-sm text-center py-6" style="color:#ffb4ab">${e.message}</p>`;
     }

@@ -1,5 +1,5 @@
 import { api } from '../api.js';
-import { fmt, fmtTime, riskColor, skeleton, pageHeader, toast } from '../utils.js';
+import { fmt, fmtTime, riskColor, skeleton, pageHeader, toast, escapeHtml } from '../utils.js';
 import { getUser } from '../main.js';
 
 export function render() {
@@ -188,10 +188,10 @@ async function loadQueue() {
     el.innerHTML = `<div class="space-y-2">` + txs.slice(0, 10).map(t => `
       <div class="flex items-center gap-3 p-3 rounded-xl tc-surface-high border tc-border">
         <div class="flex-1 min-w-0">
-          <p class="text-sm font-medium tc-text truncate">${t.beneficiary_name}</p>
-          <p class="text-xs tc-text-muted">${t.scheme_name} · ₹${Number(t.amount).toLocaleString('en-IN')}</p>
+          <p class="text-sm font-medium tc-text truncate">${escapeHtml(t.beneficiary_name)}</p>
+          <p class="text-xs tc-text-muted">${escapeHtml(t.scheme_name)} · ₹${Number(t.amount).toLocaleString('en-IN')}</p>
         </div>
-        <span class="badge badge-${t.status.toLowerCase()}">${t.status}</span>
+        <span class="badge badge-${escapeHtml(t.status.toLowerCase())}">${escapeHtml(t.status)}</span>
         <div class="flex gap-2 flex-shrink-0">
           <button onclick="window._adminApprove(${t.id})" title="Approve" class="w-8 h-8 rounded-lg flex items-center justify-center transition-colors" style="background:rgba(77,224,130,0.1);color:#4de082">
             <span class="material-symbols-outlined text-[16px]">check</span>

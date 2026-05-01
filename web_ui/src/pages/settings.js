@@ -153,7 +153,7 @@ export function render() {
               <p class="text-sm font-medium tc-text">JWT Token</p>
               <p class="text-xs tc-text-muted font-mono mt-0.5">••••••••••••••••••••••••••••••••</p>
             </div>
-            <button onclick="navigator.clipboard.writeText(localStorage.getItem('tc_jwt')||'').then(()=>window._toast('Token copied','content_copy','#4de082'))" class="text-xs px-3 py-1.5 rounded-lg border tc-border tc-text-muted hover:text-[#FFB7C5] hover:border-[#FFB7C5] transition-colors">
+            <button onclick="navigator.clipboard.writeText(sessionStorage.getItem('tc_jwt')||'').then(()=>window._toast('Token copied','content_copy','#4de082'))" class="text-xs px-3 py-1.5 rounded-lg border tc-border tc-text-muted hover:text-[#FFB7C5] hover:border-[#FFB7C5] transition-colors">
               <span class="material-symbols-outlined text-[16px] align-middle">content_copy</span>
             </button>
           </div>

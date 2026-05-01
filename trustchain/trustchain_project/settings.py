@@ -38,6 +38,7 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'middleware.audit_logger.AuditLogMiddleware',
+    'middleware.security_headers.SecurityHeadersMiddleware',
 ]
 
 ROOT_URLCONF = 'trustchain_project.urls'

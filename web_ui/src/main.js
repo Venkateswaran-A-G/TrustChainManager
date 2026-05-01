@@ -23,10 +23,10 @@ let currentUser = null;
 export const getUser = () => currentUser;
 
 // ── Auth state ──
-function isLoggedIn() { return !!localStorage.getItem('tc_jwt'); }
+function isLoggedIn() { return !!sessionStorage.getItem('tc_jwt'); }
 
 function loadUser() {
-  const t = localStorage.getItem('tc_jwt');
+  const t = sessionStorage.getItem('tc_jwt');
   if (!t) return;
   try {
     const p = decodeJwt(t);
@@ -42,7 +42,7 @@ async function boot() {
     loadUser();
     // Hydrate user info from server so username/role are accurate
     try {
-      const t = localStorage.getItem('tc_jwt');
+      const t = sessionStorage.getItem('tc_jwt');
       const me = await fetch('/api/me/', { headers: { Authorization: `Bearer ${t}` } })
         .then(r => r.ok ? r.json() : null);
       if (me) currentUser = { ...currentUser, ...me, username: String(me.username || currentUser.username) };
@@ -70,7 +70,7 @@ function showLogin() {
     btn.disabled = true; spinner.classList.remove('hidden'); btnTxt.textContent = 'Authenticating…'; errEl.classList.add('hidden');
     try {
       const data = await api.login(u, p);
-      localStorage.setItem('tc_jwt', data.access);
+      sessionStorage.setItem('tc_jwt', data.access);
       loadUser();
       // Also fetch user profile if available
       try {
@@ -106,7 +106,7 @@ function setupLayout() {
 
   // Logout
   document.getElementById('logout-btn').addEventListener('click', () => {
-    localStorage.removeItem('tc_jwt');
+    sessionStorage.removeItem('tc_jwt');
     location.reload();
   });
 

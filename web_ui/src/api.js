@@ -1,6 +1,6 @@
 const BASE = '/api';
 
-function token() { return localStorage.getItem('tc_jwt') || ''; }
+function token() { return sessionStorage.getItem('tc_jwt') || ''; }
 function authHeaders() {
   return { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token()}` };
 }
@@ -9,7 +9,7 @@ async function req(method, path, body) {
   const opts = { method, headers: authHeaders() };
   if (body !== undefined) opts.body = JSON.stringify(body);
   const r = await fetch(BASE + path, opts);
-  if (r.status === 401) { localStorage.removeItem('tc_jwt'); window.location.reload(); }
+  if (r.status === 401) { sessionStorage.removeItem('tc_jwt'); window.location.reload(); }
   if (!r.ok) { const e = await r.json().catch(() => ({})); throw new Error(e.detail || e.error || `HTTP ${r.status}`); }
   if (r.status === 204) return null;
   return r.json();
