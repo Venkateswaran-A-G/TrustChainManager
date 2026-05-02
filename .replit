@@ -90,3 +90,6 @@ JWT_REFRESH_TOKEN_LIFETIME = "1440"
 POLYGON_RPC_URL = "https://polygon-rpc.com"
 POLYGON_CHAIN_ID = "137"
 CORS_ALLOWED_ORIGINS = "http://localhost:3000"
+
+[nix]
+packages = ["zip"]
